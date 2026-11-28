@@ -242,6 +242,9 @@
       footer .foot-name { font-family: "Cairo", sans-serif; font-weight: 800; font-size: 1.15rem; color: #fff; }
       @media (prefers-color-scheme: dark) { footer .foot-name { color: var(--ink); } }
       footer p { margin: 4px 0 0; font-size: 0.95rem; }
+      footer .visitor-count { margin-top: 12px; font-weight: 700; }
+      footer .visitor-count #visitorCount { font-family: "Cairo", sans-serif; font-weight: 800; font-size: 1.1rem; color: #fff; }
+      @media (prefers-color-scheme: dark) { footer .visitor-count #visitorCount { color: var(--ink); } }
 
       @media (max-width: 860px) {
         .facts { grid-template-columns: repeat(2, 1fr); }
@@ -501,6 +504,7 @@
         <div class="foot-name">مدرسة السعديين الابتدائية الجديدة</div>
         <p>إدارة منيا القمح التعليمية — مديرية التربية والتعليم بمحافظة الشرقية</p>
         <p>© <span id="year">2026</span> مدرسة السعديين الابتدائية الجديدة — جميع الحقوق محفوظة للمدرسة.</p>
+        <p class="visitor-count">عدد زوار الموقع: <span id="visitorCount" dir="ltr"></span></p>
       </div>
     </footer>
 
@@ -553,6 +557,15 @@
         selectGrade(0);
 
         document.getElementById("year").textContent = new Date().getFullYear();
+
+        fetch("https://countapi.mileshilliard.com/api/v1/hit/al-saadiyeen-school")
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            if (data && typeof data.value !== "undefined") {
+              document.getElementById("visitorCount").textContent = data.value;
+            }
+          })
+          .catch(function () { /* يبقى النص ظاهراً دون رقم عند فشل الطلب */ });
       })();
     </script>
   </body>
