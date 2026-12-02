@@ -225,6 +225,15 @@
         .exam-table th, .exam-table td { padding: 6px 2px; }
         .exam-table tbody th .day-date { font-size: 0.7rem; }
       }
+      .weather-alert {
+        border: 2px solid var(--amber); border-radius: var(--radius);
+        background: var(--amber-soft); padding: 24px 28px;
+      }
+      .weather-alert .news-tag { background: var(--amber); color: #fff; }
+      @media (prefers-color-scheme: dark) { .weather-alert .news-tag { color: #241a04; } }
+      .weather-alert h3 { color: var(--ink); }
+      .weather-alert p { color: var(--ink); }
+      .weather-alert p:last-child { margin-bottom: 0; }
 
       /* ---------- Gallery ---------- */
       .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
@@ -468,6 +477,19 @@
       <!-- ===== News ===== -->
       <section class="block wrap" id="news">
         <div class="sec-head"><h2>الأخبار والإعلانات</h2><span class="rule"></span></div>
+        <article class="news-card news-card-text weather-alert">
+          <div class="news-body">
+            <div class="news-meta">
+              <span class="news-tag">تنويه هام</span>
+              <span class="news-date">2 ديسمبر 2026</span>
+            </div>
+            <h3>تأجيل امتحانات الأربعاء والخميس لسوء الأحوال الجوية</h3>
+            <p>نظراً لسوء الأحوال الجوية، تنوّه إدارة المدرسة إلى تأجيل امتحانات شهر نوفمبر المقررة يومي الأربعاء والخميس، على النحو التالي:</p>
+            <p><b>امتحانات الأربعاء 2 ديسمبر 2026</b> (الرياضيات — الصفوف الأول والثاني والثالث) تُرحَّل إلى <b>يوم الأحد 6 ديسمبر 2026</b>، لتُعقد مع امتحان اللغة الإنجليزية في اليوم نفسه.</p>
+            <p><b>امتحانات الخميس 3 ديسمبر 2026</b> (الرياضيات — الصفوف الرابع والخامس والسادس) تُرحَّل إلى <b>يوم الإثنين 7 ديسمبر 2026</b>، لتُعقد مع امتحان العلوم في اليوم نفسه.</p>
+            <p>وقد جرى تحديث جدول الامتحانات المنشور بالموقع وفق هذا التعديل.</p>
+          </div>
+        </article>
         <article class="news-card news-card-text">
           <div class="news-body">
             <div class="news-meta">
@@ -498,8 +520,8 @@
               <span class="news-tag">إعلان</span>
               <span class="news-date">نوفمبر 2026</span>
             </div>
-            <h3>جدول اختبار شهر نوفمبر لجميع الصفوف</h3>
-            <p>تعلن إدارة المدرسة جدول اختبار شهر نوفمبر لجميع الصفوف، من الأحد 29 نوفمبر إلى الخميس 10 ديسمبر 2026</p>
+            <h3>جدول اختبار شهر نوفمبر لجميع الصفوف (محدّث)</h3>
+            <p>تعلن إدارة المدرسة جدول اختبار شهر نوفمبر لجميع الصفوف، من الأحد 29 نوفمبر إلى الخميس 10 ديسمبر 2026. <b>تنويه:</b> نظراً لسوء الأحوال الجوية، رُحّل امتحان الرياضيات للصفوف الأول والثاني والثالث من الأربعاء 2 ديسمبر إلى الأحد 6 ديسمبر (مع اللغة الإنجليزية)، ورُحّل امتحان الرياضيات للصفوف الرابع والخامس والسادس من الخميس 3 ديسمبر إلى الإثنين 7 ديسمبر (مع العلوم)، والجدول التالي محدّث وفق هذا التعديل.</p>
             <table class="exam-table">
               <colgroup>
                 <col style="width:19%" /><col /><col /><col /><col /><col /><col />
@@ -532,24 +554,14 @@
                   <td>تربية دينية</td><td>تربية دينية</td><td>تربية دينية</td>
                 </tr>
                 <tr>
-                  <th scope="row">الأربعاء<span class="day-date" dir="ltr">2/12/2026</span></th>
-                  <td>رياضيات</td><td>رياضيات</td><td>رياضيات</td>
-                  <td class="empty">—</td><td class="empty">—</td><td class="empty">—</td>
-                </tr>
-                <tr>
-                  <th scope="row">الخميس<span class="day-date" dir="ltr">3/12/2026</span></th>
-                  <td class="empty">—</td><td class="empty">—</td><td class="empty">—</td>
-                  <td>رياضيات</td><td>رياضيات</td><td>رياضيات</td>
-                </tr>
-                <tr>
                   <th scope="row">الأحد<span class="day-date" dir="ltr">6/12/2026</span></th>
-                  <td>انجليزى</td><td>انجليزى</td><td>انجليزى</td>
+                  <td>انجليزى + رياضيات</td><td>انجليزى + رياضيات</td><td>انجليزى + رياضيات</td>
                   <td class="empty">—</td><td class="empty">—</td><td class="empty">—</td>
                 </tr>
                 <tr>
                   <th scope="row">الإثنين<span class="day-date" dir="ltr">7/12/2026</span></th>
                   <td class="empty">—</td><td class="empty">—</td><td class="empty">—</td>
-                  <td>علوم</td><td>علوم</td><td>علوم</td>
+                  <td>علوم + رياضيات</td><td>علوم + رياضيات</td><td>علوم + رياضيات</td>
                 </tr>
                 <tr>
                   <th scope="row">الثلاثاء<span class="day-date" dir="ltr">8/12/2026</span></th>
