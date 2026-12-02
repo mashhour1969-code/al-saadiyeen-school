@@ -305,12 +305,28 @@
       .contact-item h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
       .contact-item p { margin: 0; color: var(--muted); }
       .contact-item p.filled { color: var(--ink); font-weight: 700; }
-      .fb-follow { margin: 16px 0 0; text-align: center; }
-      .fb-follow a { display: inline-flex; align-items: center; gap: 9px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 22px; color: var(--ink); font-weight: 800; text-decoration: none; }
-      .fb-follow a:hover, .fb-follow a:focus-visible { border-color: #1877f2; color: #1877f2; }
-      .fb-follow a svg { width: 22px; height: 22px; flex: none; }
-      footer .foot-fb a { color: #fff; font-weight: 700; }
-      @media (prefers-color-scheme: dark) { footer .foot-fb a { color: var(--ink); } }
+      .fb-links-head { margin: 22px 0 0; text-align: center; font-family: "Cairo", sans-serif; font-weight: 800; font-size: 1.08rem; color: var(--green-deep); }
+      .fb-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+      .fb-links a {
+        display: inline-flex; align-items: center; gap: 9px; min-height: 48px;
+        background: #1877f2; border: 2px solid #1877f2; border-radius: 999px;
+        padding: 8px 20px; color: #fff; font-weight: 800; text-decoration: none;
+        box-shadow: 0 6px 16px rgba(24, 119, 242, 0.30);
+      }
+      .fb-links a:hover, .fb-links a:focus-visible { background: #0f5fd0; border-color: #0f5fd0; }
+      .fb-links a svg { width: 20px; height: 20px; flex: none; }
+      footer .foot-fb { margin-top: 16px; }
+      footer .foot-fb .fb-label { display: block; font-family: "Cairo", sans-serif; font-weight: 800; color: #fff; margin-bottom: 10px; }
+      @media (prefers-color-scheme: dark) { footer .foot-fb .fb-label { color: var(--ink); } }
+      footer .foot-links { display: flex; flex-wrap: wrap; gap: 8px; }
+      footer .foot-links a {
+        display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
+        padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
+        color: #d7e7ff; border: 1.5px solid rgba(255, 255, 255, 0.4); text-decoration: none;
+      }
+      footer .foot-links a:hover, footer .foot-links a:focus-visible { background: #1877f2; border-color: #1877f2; color: #fff; }
+      footer .foot-links a svg { width: 16px; height: 16px; flex: none; }
+      @media (prefers-color-scheme: dark) { footer .foot-links a { color: #a9c8f7; border-color: #33507e; } footer .foot-links a:hover, footer .foot-links a:focus-visible { color: #fff; } }
 
       footer.site-foot {
         margin-top: 54px; background: var(--green-deep); color: #eaf5ee; padding-block: 30px 26px;
@@ -802,36 +818,29 @@
             <p>مديرية التربية والتعليم بمحافظة الشرقية</p>
           </div>
         </div>
-        <p class="fb-follow">
+        <p class="fb-links-head">تابعنا على الصفحات الرسمية في فيسبوك</p>
+        <div class="fb-links">
           <a href="https://www.facebook.com/groups/1423016943353765" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="#1877f2" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            صفحة المدرسة على فيسبوك
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            صفحة المدرسة
           </a>
-        </p>
-        <p class="fb-follow" style="margin-top:10px">
           <a href="https://www.facebook.com/profile.php?id=100064873503492" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="#1877f2" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            صفحة إدارة منيا القمح التعليمية على فيسبوك
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            إدارة منيا القمح التعليمية
           </a>
-        </p>
-        <p class="fb-follow" style="margin-top:10px">
           <a href="https://www.facebook.com/asadfaroukmedia" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="#1877f2" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            صفحة مديرية التربية والتعليم بالشرقية على فيسبوك
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            مديرية التربية والتعليم بالشرقية
           </a>
-        </p>
-        <p class="fb-follow" style="margin-top:10px">
           <a href="https://www.facebook.com/sharkiagov" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="#1877f2" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            صفحة محافظة الشرقية على فيسبوك
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            محافظة الشرقية
           </a>
-        </p>
-        <p class="fb-follow" style="margin-top:10px">
           <a href="https://www.facebook.com/egypt.moe" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="#1877f2" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            صفحة وزارة التربية والتعليم المصرية على فيسبوك
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            وزارة التربية والتعليم المصرية
           </a>
-        </p>
+        </div>
       </section>
     </main>
 
@@ -840,7 +849,31 @@
         <div class="foot-name">مدرسة السعديين الابتدائية الجديدة</div>
         <p>إدارة منيا القمح التعليمية — مديرية التربية والتعليم بمحافظة الشرقية</p>
         <p>© <span id="year">2026</span> مدرسة السعديين الابتدائية الجديدة — جميع الحقوق محفوظة للمدرسة.</p>
-        <p class="foot-fb">تابعنا على: <a href="https://www.facebook.com/groups/1423016943353765" target="_blank" rel="noopener noreferrer">صفحة المدرسة على فيسبوك</a> — <a href="https://www.facebook.com/profile.php?id=100064873503492" target="_blank" rel="noopener noreferrer">صفحة إدارة منيا القمح التعليمية على فيسبوك</a> — <a href="https://www.facebook.com/asadfaroukmedia" target="_blank" rel="noopener noreferrer">صفحة مديرية التربية والتعليم بالشرقية</a> — <a href="https://www.facebook.com/sharkiagov" target="_blank" rel="noopener noreferrer">صفحة محافظة الشرقية</a> — <a href="https://www.facebook.com/egypt.moe" target="_blank" rel="noopener noreferrer">صفحة وزارة التربية والتعليم المصرية</a></p>
+        <div class="foot-fb">
+          <span class="fb-label">تابعنا على فيسبوك — الصفحات الرسمية:</span>
+          <div class="foot-links">
+            <a href="https://www.facebook.com/groups/1423016943353765" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              صفحة المدرسة
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=100064873503492" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              إدارة منيا القمح التعليمية
+            </a>
+            <a href="https://www.facebook.com/asadfaroukmedia" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              مديرية التربية والتعليم بالشرقية
+            </a>
+            <a href="https://www.facebook.com/sharkiagov" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              محافظة الشرقية
+            </a>
+            <a href="https://www.facebook.com/egypt.moe" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              وزارة التربية والتعليم المصرية
+            </a>
+          </div>
+        </div>
         <p class="visitor-count">عدد زوار الموقع: <span id="visitorCount" dir="ltr"></span></p>
       </div>
     </footer>
