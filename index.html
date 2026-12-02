@@ -234,6 +234,13 @@
       .weather-alert h3 { color: var(--ink); }
       .weather-alert p { color: var(--ink); }
       .weather-alert p:last-child { margin-bottom: 0; }
+      .exam-notice {
+        border: 2px solid var(--amber); border-radius: 12px;
+        background: var(--amber-soft); padding: 14px 18px; margin-top: 16px;
+      }
+      .exam-notice p { margin: 0; color: var(--ink); }
+      .exam-table td.postponed { background: var(--amber-soft); }
+      .exam-table td.postponed .moved { display: block; font-size: 0.8rem; font-weight: 800; color: var(--amber); }
 
       /* ---------- Gallery ---------- */
       .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
@@ -488,7 +495,7 @@
             <p><b>امتحانات الأربعاء 2 ديسمبر 2026</b> (الرياضيات — الصفوف الأول والثاني والثالث) تُرحَّل إلى <b>يوم الإثنين 7 ديسمبر 2026</b>.</p>
             <p><b>امتحانات الخميس 3 ديسمبر 2026</b> (الرياضيات — الصفوف الرابع والخامس والسادس) تُرحَّل إلى <b>يوم الأحد 6 ديسمبر 2026</b>.</p>
             <p>وبذلك لا يكون لأي صف أكثر من امتحان واحد في اليوم نفسه.</p>
-            <p>وقد جرى تحديث جدول الامتحانات المنشور بالموقع وفق هذا التعديل.</p>
+            <p>والجدول الأساسي المنشور بالموقع محفوظ كما هو، مع توضيح مواعيد التأجيل في التنويه الموجود فوقه مباشرة.</p>
           </div>
         </article>
         <article class="news-card news-card-text">
@@ -521,8 +528,11 @@
               <span class="news-tag">إعلان</span>
               <span class="news-date">نوفمبر 2026</span>
             </div>
-            <h3>جدول اختبار شهر نوفمبر لجميع الصفوف (محدّث)</h3>
-            <p>تعلن إدارة المدرسة جدول اختبار شهر نوفمبر لجميع الصفوف، من الأحد 29 نوفمبر إلى الخميس 10 ديسمبر 2026. <b>تنويه:</b> نظراً لسوء الأحوال الجوية، رُحّل امتحان الرياضيات للصفوف الأول والثاني والثالث من الأربعاء 2 ديسمبر إلى الإثنين 7 ديسمبر، ورُحّل امتحان الرياضيات للصفوف الرابع والخامس والسادس من الخميس 3 ديسمبر إلى الأحد 6 ديسمبر، بحيث لا يكون لأي صف أكثر من امتحان واحد في اليوم نفسه، والجدول التالي محدّث وفق هذا التعديل.</p>
+            <h3>جدول اختبار شهر نوفمبر لجميع الصفوف</h3>
+            <p>تعلن إدارة المدرسة جدول اختبار شهر نوفمبر لجميع الصفوف، من الأحد 29 نوفمبر إلى الخميس 10 ديسمبر 2026. الجدول الأساسي التالي محفوظ كما هو بجميع أيامه، مع توضيح امتحانات يومي الأربعاء والخميس المؤجلة ومواعيدها الجديدة.</p>
+            <div class="exam-notice" role="note">
+              <p><b>تنويه — تأجيل لسوء الأحوال الجوية:</b> امتحان الرياضيات للصفوف الأول والثاني والثالث المقرر يوم <b>الأربعاء 2 ديسمبر</b> يُعقد يوم <b>الإثنين 7 ديسمبر</b>، وامتحان الرياضيات للصفوف الرابع والخامس والسادس المقرر يوم <b>الخميس 3 ديسمبر</b> يُعقد يوم <b>الأحد 6 ديسمبر</b>، بحيث لا يكون لأي صف أكثر من امتحان واحد في اليوم نفسه.</p>
+            </div>
             <table class="exam-table">
               <colgroup>
                 <col style="width:19%" /><col /><col /><col /><col /><col /><col />
@@ -553,6 +563,16 @@
                   <th scope="row">الثلاثاء<span class="day-date" dir="ltr">1/12/2026</span></th>
                   <td>تربية دينية (شفوى)</td><td>تربية دينية</td><td>تربية دينية</td>
                   <td>تربية دينية</td><td>تربية دينية</td><td>تربية دينية</td>
+                </tr>
+                <tr>
+                  <th scope="row">الأربعاء<span class="day-date" dir="ltr">2/12/2026</span></th>
+                  <td class="postponed">رياضيات<span class="moved">مؤجّل إلى الإثنين 7/12</span></td><td class="postponed">رياضيات<span class="moved">مؤجّل إلى الإثنين 7/12</span></td><td class="postponed">رياضيات<span class="moved">مؤجّل إلى الإثنين 7/12</span></td>
+                  <td class="empty">—</td><td class="empty">—</td><td class="empty">—</td>
+                </tr>
+                <tr>
+                  <th scope="row">الخميس<span class="day-date" dir="ltr">3/12/2026</span></th>
+                  <td class="empty">—</td><td class="empty">—</td><td class="empty">—</td>
+                  <td class="postponed">رياضيات<span class="moved">مؤجّل إلى الأحد 6/12</span></td><td class="postponed">رياضيات<span class="moved">مؤجّل إلى الأحد 6/12</span></td><td class="postponed">رياضيات<span class="moved">مؤجّل إلى الأحد 6/12</span></td>
                 </tr>
                 <tr>
                   <th scope="row">الأحد<span class="day-date" dir="ltr">6/12/2026</span></th>
