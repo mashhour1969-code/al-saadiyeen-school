@@ -196,6 +196,16 @@
       @media (max-width: 860px) { .lib-grid { grid-template-columns: 1fr; } }
 
       /* ---------- News ---------- */
+      .news-submit {
+        display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+        background: var(--green-soft); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px 26px; margin-bottom: 22px;
+      }
+      .news-submit-text { flex: 1 1 320px; }
+      .news-submit-text h3 { margin: 0 0 6px; font-size: 1.22rem; font-weight: 800; }
+      .news-submit-text p { margin: 0; color: var(--muted); }
+      .news-submit .btn { flex: 0 0 auto; }
+      @media (max-width: 640px) { .news-submit .btn { width: 100%; justify-content: center; } }
       .news-card {
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
         overflow: hidden; display: grid; grid-template-columns: 340px 1fr;
@@ -500,6 +510,15 @@
       <!-- ===== News ===== -->
       <section class="block wrap" id="news">
         <div class="sec-head"><h2>الأخبار والإعلانات</h2><span class="rule"></span></div>
+        <div class="news-submit">
+          <div class="news-submit-text">
+            <h3>هل لديك خبر أو صورة تريد نشرها على موقع المدرسة؟</h3>
+            <p>أرسل الخبر أو الصورة عبر نموذج جوجل، وستُراجَع المشاركات قبل نشرها على الموقع.</p>
+          </div>
+          <a class="btn btn-solid" href="https://docs.google.com/forms/d/e/1FAIpQLSexAFiMtQsWC1WfHrvr56Ff2y5GPDpR8NyDIi5b10JV3GSmmw/viewform" target="_blank" rel="noopener">أرسل خبراً
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+          </a>
+        </div>
         <article class="news-card news-card-text weather-alert">
           <div class="news-body">
             <div class="news-meta">
