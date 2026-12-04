@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mashhour1969-code.github.io/al-saadiyeen-school/sitemap.xml
