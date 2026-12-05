@@ -358,6 +358,9 @@
       .lightbox-close:hover, .lightbox-close:focus-visible { background: rgba(255, 255, 255, 0.3); }
       .lightbox-close svg { width: 24px; height: 24px; }
       figure.gallery-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; }
+      /* الصورة الجماعية أمام لافتة المدرسة: اللافتة في أعلى الصورة الأصلية،
+         فتُزاح نافذة العرض إلى الأعلى حتى تظهر كل كلمات اللافتة كاملة بلا قصّ */
+      figure.gallery-item img.pos-sign { object-position: center 4%; }
       figure.gallery-item figcaption { padding: 14px 20px 16px; text-align: center; }
       figure.gallery-item figcaption b { display: block; font-family: "Cairo", sans-serif; font-size: 1.12rem; font-weight: 800; }
       figure.gallery-item figcaption span { color: var(--muted); font-size: 0.95rem; }
@@ -830,7 +833,7 @@
           </figure>
           <figure class="gallery-item">
             <button type="button" class="gallery-open" aria-label="عرض صورة زيارة الدكتورة وفاء طلبة بحجمها الكامل">
-              <img src="images/gallery-09.jpg" alt="صورة جماعية للدكتورة وفاء طلبة مديرة الإدارة والأستاذ عبدالخالق السقا رئيس القطاع مع إدارة المدرسة أمام لافتة المدرسة" width="720" height="960" decoding="async" loading="lazy" />
+              <img class="pos-sign" src="images/gallery-09.jpg" alt="صورة جماعية للدكتورة وفاء طلبة مديرة الإدارة والأستاذ عبدالخالق السقا رئيس القطاع مع إدارة المدرسة أمام لافتة المدرسة" width="720" height="960" decoding="async" loading="lazy" />
             </button>
             <figcaption>
               <b>زيارة الدكتورة وفاء طلبة مديرة الإدارة إلى المدرسة</b>
