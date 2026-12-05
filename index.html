@@ -446,6 +446,10 @@
            الأخضر فوق بيانات اللوحة وتحت اسم المدرسة فقط، وتُعرض بعرض 90%
            وبنفس نسبة أبعادها تماماً — فيقلّ ارتفاعها وتبقى كل نصوصها ظاهرة بلا أي قصّ */
         .hero-img { width: 90%; margin-inline: auto; aspect-ratio: 1600 / 682; object-position: center; }
+        /* لوحة المدرسة في «عن المدرسة» على الموبايل: نسخة مقصوصة تُظهر اللوحة
+           الخضراء فقط (بلا الجدار والسقف حولها) وبنسبة أبعادها الطبيعية تماماً،
+           فيقلّ ارتفاع العرض كثيراً وتبقى كل نصوص اللوحة ظاهرة ومقروءة بلا أي قصّ */
+        figure.about-photo img { aspect-ratio: 1024 / 500; object-position: center; }
         .hero-body { padding: 16px 16px 20px; }
         .hero-eyebrow { font-size: 0.85rem; margin-bottom: 8px; }
         .hero h1 { font-size: 1.5rem; margin-bottom: 6px; }
@@ -556,7 +560,10 @@
           </div>
         </div>
         <figure class="about-photo">
-          <img src="images/about.jpg" alt="لافتة مدرسة السعديين الابتدائية الجديدة معلّقة فوق مدخل المدرسة الرئيسي" width="1024" height="1365" decoding="async" loading="lazy" />
+          <picture>
+            <source media="(max-width: 640px)" srcset="images/about-mobile.jpg" />
+            <img src="images/about.jpg" alt="لافتة مدرسة السعديين الابتدائية الجديدة معلّقة فوق مدخل المدرسة الرئيسي" width="1024" height="1365" decoding="async" loading="lazy" />
+          </picture>
           <figcaption>لافتة المدرسة على مدخلها الرئيسي — إدارة منيا القمح التعليمية، محافظة الشرقية</figcaption>
         </figure>
       </section>
