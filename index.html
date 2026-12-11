@@ -224,6 +224,15 @@
       }
       .subjects li:nth-child(3n) { background: var(--green-soft); }
       .subjects li:nth-child(4n) { background: var(--amber-soft); }
+      .grade-game { margin: 20px 0 0; }
+      .grade-game[hidden] { display: none; }
+      .grade-game-btn {
+        font-family: "Cairo", "Tajawal", sans-serif; font-size: 1.08rem;
+        padding: 10px 30px; box-shadow: var(--shadow);
+      }
+      @media (max-width: 640px) {
+        .grade-game-btn { width: 100%; justify-content: center; text-align: center; }
+      }
 
       /* ---------- Library ---------- */
       .lib-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
@@ -607,6 +616,9 @@
           <h3 id="gradeTitle"></h3>
           <p class="stage-note" id="gradeNote"></p>
           <ul class="subjects" id="gradeSubjects"></ul>
+          <p class="grade-game" id="gradeGame" hidden>
+            <a class="btn btn-solid grade-game-btn" href="grade1-arabic-game.html" target="_blank" rel="noopener">🎮 خريطة منهج اللغة العربية — الترم الأول</a>
+          </p>
         </div>
       </section>
 
@@ -991,11 +1003,13 @@
         var title = document.getElementById("gradeTitle");
         var note = document.getElementById("gradeNote");
         var list = document.getElementById("gradeSubjects");
+        var game = document.getElementById("gradeGame");
 
         function selectGrade(i) {
           var g = grades[i];
           title.textContent = g.name;
           note.textContent = g.band;
+          game.hidden = i !== 0;
           list.innerHTML = "";
           g.subjects.forEach(function (s) {
             var li = document.createElement("li");
