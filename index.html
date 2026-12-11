@@ -37,14 +37,15 @@
       }
     }
     </script>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="images/logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="images/logo.png" />
     <title>مدرسة السعديين الابتدائية الجديدة — منيا القمح، الشرقية</title>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-332FV447QQ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-332FV447QQ');
+      gtag('config', 'G-332FV447QQ', { 'anonymize_ip': true });
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -103,6 +104,8 @@
       a { color: var(--green); }
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       .wrap { max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
+      .skip-link { position: absolute; top: -100px; inset-inline-start: 16px; z-index: 100; background: var(--green-deep); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+      .skip-link:focus { top: 12px; }
 
       /* ---------- Header / nav ---------- */
       header.site-head {
@@ -130,6 +133,15 @@
         color: var(--ink); text-decoration: none; font-weight: 700; font-size: 0.98rem;
       }
       nav.main-nav a:hover, nav.main-nav a:focus-visible { background: var(--green-soft); color: var(--green-deep); }
+      .nav-toggle {
+        display: none; align-items: center; justify-content: center;
+        width: 48px; height: 48px; min-height: 48px; flex: 0 0 auto;
+        border: 1.5px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink);
+        font-family: inherit; font-size: 1.35rem; line-height: 1; cursor: pointer;
+      }
+      .nav-toggle:hover { background: var(--green-soft); color: var(--green-deep); }
+      .nav-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 
       /* ---------- Hero ---------- */
       .hero { padding-block: 34px 10px; }
@@ -264,8 +276,10 @@
       .news-submit-text { flex: 1 1 320px; }
       .news-submit-text h3 { margin: 0 0 6px; font-size: 1.22rem; font-weight: 800; }
       .news-submit-text p { margin: 0; color: var(--muted); }
-      .news-submit .btn { flex: 0 0 auto; }
-      @media (max-width: 640px) { .news-submit .btn { width: 100%; justify-content: center; } }
+      .news-submit-text a.news-wa {
+        display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px;
+        font-weight: 800; color: var(--green-deep); text-decoration: underline; text-underline-offset: 3px;
+      }
       .news-card {
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
         overflow: hidden; display: grid; grid-template-columns: 340px 1fr;
@@ -381,7 +395,7 @@
       }
       .lightbox-close:hover, .lightbox-close:focus-visible { background: rgba(255, 255, 255, 0.3); }
       .lightbox-close svg { width: 24px; height: 24px; }
-      figure.gallery-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; }
+      figure.gallery-item img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; }
       /* الصورة الجماعية أمام لافتة المدرسة: اللافتة في أعلى الصورة الأصلية،
          فتُزاح نافذة العرض إلى الأعلى حتى تظهر كل كلمات اللافتة كاملة بلا قصّ */
       figure.gallery-item img.pos-sign { object-position: center 4%; }
@@ -441,9 +455,6 @@
       footer .foot-name { font-family: "Cairo", sans-serif; font-weight: 800; font-size: 1.15rem; color: #fff; }
       @media (prefers-color-scheme: dark) { footer .foot-name { color: var(--ink); } }
       footer p { margin: 4px 0 0; font-size: 0.95rem; }
-      footer .visitor-count { margin-top: 12px; font-weight: 700; }
-      footer .visitor-count #visitorCount { font-family: "Cairo", sans-serif; font-weight: 800; font-size: 1.1rem; color: #fff; }
-      @media (prefers-color-scheme: dark) { footer .visitor-count #visitorCount { color: var(--ink); } }
 
       @media (max-width: 640px) {
         .wrap { padding-inline: 14px; }
@@ -459,9 +470,15 @@
         .news-card a.news-img img { aspect-ratio: 4 / 3; }
         .contact-grid { grid-template-columns: 1fr; }
         .hero-body { padding: 24px 20px 28px; }
-        nav.main-nav { margin-inline-start: 0; }
-        nav.main-nav ul { gap: 2px; }
-        nav.main-nav a { padding: 4px 10px; font-size: 0.92rem; }
+        .brand { flex: 1 1 auto; min-width: 0; }
+        .nav-toggle { display: inline-flex; margin-inline-start: auto; }
+        nav.main-nav {
+          display: none; flex: 1 1 100%; margin-inline-start: 0;
+          border-top: 1px solid var(--line); padding-top: 8px;
+        }
+        nav.main-nav.open { display: block; }
+        nav.main-nav ul { flex-direction: column; gap: 2px; }
+        nav.main-nav a { display: flex; width: 100%; padding: 8px 14px; border-radius: 12px; font-size: 0.98rem; }
       }
       @media (max-width: 640px) {
         .head-in { padding-block: 8px; gap: 10px; }
@@ -494,9 +511,14 @@
         .hero-affil { font-size: 0.95rem; margin-bottom: 8px; }
         .hero p.lead { font-size: 1rem; margin-bottom: 16px; }
       }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      }
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#home">تخطَّ إلى المحتوى الرئيسي</a>
     <header class="site-head">
       <div class="wrap head-in">
         <a class="brand" href="#home" aria-label="مدرسة السعديين الابتدائية الجديدة — الرئيسية">
@@ -506,8 +528,9 @@
             <span class="brand-sub">إدارة منيا القمح التعليمية — محافظة الشرقية</span>
           </span>
         </a>
-        <nav class="main-nav" aria-label="أقسام الموقع">
-          <ul>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNavList" aria-label="فتح القائمة"><span aria-hidden="true">☰</span></button>
+        <nav class="main-nav" id="mainNav" aria-label="أقسام الموقع">
+          <ul id="mainNavList">
             <li><a href="#home">الرئيسية</a></li>
             <li><a href="#about">عن المدرسة</a></li>
             <li><a href="#grades">الصفوف الدراسية</a></li>
@@ -684,11 +707,8 @@
         <div class="news-submit">
           <div class="news-submit-text">
             <h3>هل لديك خبر أو صورة تريد نشرها على موقع المدرسة؟</h3>
-            <p>أرسل الخبر أو الصورة عبر نموذج جوجل، وستُراجَع المشاركات قبل نشرها على الموقع.</p>
+            <p>لإرسال خبر أو صورة إلى موقع المدرسة، راسل إدارة المدرسة على واتساب: <a class="news-wa" href="https://wa.me/201221100232" target="_blank" rel="noopener" dir="ltr">01221100232</a></p>
           </div>
-          <a class="btn btn-solid" href="https://docs.google.com/forms/d/e/1FAIpQLSexAFiMtQsWC1WfHrvr56Ff2y5GPDpR8NyDIi5b10JV3GSmmw/viewform" target="_blank" rel="noopener">أرسل خبراً
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
-          </a>
         </div>
         <article class="news-card news-card-text">
           <div class="news-body">
@@ -942,8 +962,10 @@
     <footer class="site-foot">
       <div class="wrap">
         <div class="foot-name">مدرسة السعديين الابتدائية الجديدة</div>
+        <p class="foot-official">الموقع الرسمي لمدرسة السعديين الابتدائية الجديدة — إدارة منيا القمح التعليمية</p>
         <p>إدارة منيا القمح التعليمية — مديرية التربية والتعليم بمحافظة الشرقية</p>
         <p>© <span id="year">2026</span> مدرسة السعديين الابتدائية الجديدة — جميع الحقوق محفوظة للمدرسة.</p>
+        <p class="privacy-note">يستخدم هذا الموقع Google Analytics مع إخفاء عنوان IP لقياس الزيارات فقط، ولا يجمع أي بيانات شخصية.</p>
         <div class="foot-fb">
           <span class="fb-label">تابعنا على فيسبوك — الصفحات الرسمية:</span>
           <div class="foot-links">
@@ -969,7 +991,6 @@
             </a>
           </div>
         </div>
-        <p class="visitor-count">عدد زوار الموقع: <span id="visitorCount" dir="ltr"></span></p>
       </div>
     </footer>
 
@@ -1035,14 +1056,6 @@
 
         document.getElementById("year").textContent = new Date().getFullYear();
 
-        fetch("https://countapi.mileshilliard.com/api/v1/hit/al-saadiyeen-school")
-          .then(function (res) { return res.json(); })
-          .then(function (data) {
-            if (data && typeof data.value !== "undefined") {
-              document.getElementById("visitorCount").textContent = data.value;
-            }
-          })
-          .catch(function () { /* يبقى النص ظاهراً دون رقم عند فشل الطلب */ });
       })();
     </script>
     <script>
@@ -1083,6 +1096,25 @@
         document.addEventListener("keydown", function (e) {
           if ((e.key === "Escape" || e.key === "Esc") && !lb.hidden) { closeLightbox(); }
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        var toggle = document.getElementById("navToggle");
+        var nav = document.getElementById("mainNav");
+        if (!toggle || !nav) { return; }
+        function setMenu(open) {
+          nav.classList.toggle("open", open);
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          toggle.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
+        }
+        toggle.addEventListener("click", function () {
+          setMenu(!nav.classList.contains("open"));
+        });
+        var links = nav.querySelectorAll("a");
+        for (var i = 0; i < links.length; i++) {
+          links[i].addEventListener("click", function () { setMenu(false); });
+        }
       })();
     </script>
   </body>
