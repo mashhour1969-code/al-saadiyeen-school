@@ -657,6 +657,13 @@
               <button type="button" class="btn grade-game-term grade-game-term-soon" disabled>الترم الثاني — قريباً</button>
             </div>
           </div>
+          <div class="grade-game" id="gradeGameEn" hidden>
+            <button type="button" class="btn btn-solid grade-game-btn" id="gradeGameEnToggle" aria-expanded="false" aria-controls="gradeGameEnTerms">🎮 خريطة منهج اللغة الإنجليزية</button>
+            <div class="grade-game-terms" id="gradeGameEnTerms" hidden>
+              <a class="btn btn-ghost grade-game-term" href="grade1-english-game.html" target="_blank" rel="noopener">الترم الأول</a>
+              <button type="button" class="btn grade-game-term grade-game-term-soon" disabled>الترم الثاني — قريباً</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1042,15 +1049,25 @@
         var game = document.getElementById("gradeGame");
         var gameToggle = document.getElementById("gradeGameToggle");
         var gameTerms = document.getElementById("gradeGameTerms");
+        var gameEn = document.getElementById("gradeGameEn");
+        var gameEnToggle = document.getElementById("gradeGameEnToggle");
+        var gameEnTerms = document.getElementById("gradeGameEnTerms");
 
         function resetGameTerms() {
           gameTerms.hidden = true;
           gameToggle.setAttribute("aria-expanded", "false");
+          gameEnTerms.hidden = true;
+          gameEnToggle.setAttribute("aria-expanded", "false");
         }
         gameToggle.addEventListener("click", function () {
           var open = gameTerms.hidden;
           gameTerms.hidden = !open;
           gameToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        gameEnToggle.addEventListener("click", function () {
+          var open = gameEnTerms.hidden;
+          gameEnTerms.hidden = !open;
+          gameEnToggle.setAttribute("aria-expanded", open ? "true" : "false");
         });
 
         function selectGrade(i) {
@@ -1058,6 +1075,7 @@
           title.textContent = g.name;
           note.textContent = g.band;
           game.hidden = i !== 0;
+          gameEn.hidden = i !== 0;
           resetGameTerms();
           list.innerHTML = "";
           g.subjects.forEach(function (s) {

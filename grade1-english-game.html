@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الصف الأول الابتدائي — لعبة اللغة الإنجليزية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 18px;
+    color: #263238;
+    background: linear-gradient(180deg, #b3e5fc 0%, #e1f5fe 45%, #fff8e1 100%);
+    min-height: 100dvh;
+  }
+  .app {
+    min-height: 100dvh;
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+  }
+  /* ---------- top bar ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+  }
+  .icon-btn {
+    flex: 0 0 auto;
+    min-width: 56px;
+    min-height: 56px;
+    border: none;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 3px 0 rgba(0,0,0,.15);
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    color: #37474f;
+    cursor: pointer;
+    padding: 6px 12px;
+  }
+  .icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.15); }
+  .breadcrumb {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: center;
+    font-size: clamp(13px, 3.6vw, 17px);
+    font-weight: 800;
+    color: #455a64;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* ---------- screens ---------- */
+  .screen { display: none; flex: 1; flex-direction: column; }
+  .screen.active { display: flex; }
+  .screen-title {
+    text-align: center;
+    font-size: clamp(28px, 8vw, 40px);
+    font-weight: 900;
+    margin: 8px 0 4px;
+    color: #1565c0;
+  }
+  .screen-subtitle {
+    text-align: center;
+    font-size: 19px;
+    font-weight: 700;
+    color: #546e7a;
+    margin: 0 0 14px;
+  }
+  /* ---------- start ---------- */
+  .start-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+  .start-emoji { font-size: 92px; line-height: 1; animation: bob 2.2s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .big-btn {
+    min-height: 72px;
+    min-width: 220px;
+    border: none;
+    border-radius: 24px;
+    background: linear-gradient(180deg, #66bb6a, #43a047);
+    color: #fff;
+    font-family: inherit;
+    font-size: 30px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #2e7d32;
+    padding: 12px 36px;
+  }
+  .big-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #2e7d32; }
+  /* ---------- subjects ---------- */
+  .subject-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 12px;
+    padding-bottom: 6px;
+  }
+  .subject-card {
+    position: relative;
+    border: none;
+    border-radius: 24px;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 6px;
+    min-height: 104px;
+    box-shadow: 0 5px 0 rgba(0,0,0,.18);
+    color: #263238;
+  }
+  .subject-card .s-icon { font-size: 44px; line-height: 1.1; }
+  .subject-card .s-name { font-size: clamp(19px, 5.4vw, 24px); font-weight: 900; line-height: 1.25; }
+  .subject-card:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+  .subject-card:disabled { cursor: default; filter: grayscale(.75); opacity: .55; }
+  .soon-badge {
+    position: absolute;
+    top: 10px;
+    inset-inline-start: 10px;
+    background: #78909c;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 2px 12px;
+  }
+  .c-arabic  { background: linear-gradient(180deg, #ffe082, #ffca28); }
+  .c-math    { background: linear-gradient(180deg, #a5d6a7, #66bb6a); }
+  .c-english { background: linear-gradient(180deg, #90caf9, #42a5f5); }
+  .c-religion{ background: linear-gradient(180deg, #ce93d8, #ab47bc); }
+  .c-sport   { background: linear-gradient(180deg, #ffab91, #ff7043); }
+  .c-activity{ background: linear-gradient(180deg, #f48fb1, #ec407a); }
+  /* ---------- terms ---------- */
+  .term-list { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 10px 4px; }
+  .term-btn {
+    position: relative;
+    min-height: 96px;
+    border: none;
+    border-radius: 26px;
+    font-family: inherit;
+    font-size: 32px;
+    font-weight: 900;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(180deg, #42a5f5, #1e88e5);
+    box-shadow: 0 6px 0 #1565c0;
+  }
+  .term-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #1565c0; }
+  .term-btn:disabled { cursor: default; filter: grayscale(.8); opacity: .55; }
+  /* ---------- map ---------- */
+  .map-wrap {
+    position: relative; flex: 1; display: grid;
+    grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr);
+    gap: 12px; padding: 6px 2px 10px; min-height: 0;
+  }
+  .map-path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .unit-stop {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px;
+    border: none; border-radius: 24px;
+    background: rgba(255,255,255,.92);
+    box-shadow: 0 5px 0 rgba(0,0,0,.15);
+    font-family: inherit; cursor: pointer;
+    padding: 8px 8px 6px; min-height: 56px; text-align: center;
+  }
+  .unit-stop:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+  .unit-num {
+    position: absolute; top: 8px; inset-inline-start: 10px;
+    background: #1565c0; color: #fff; font-size: 14px; font-weight: 900;
+    border-radius: 999px; min-width: 26px; height: 26px; line-height: 26px; padding: 0 6px;
+  }
+  .unit-icon {
+    flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 27px; box-shadow: inset 0 -5px 0 rgba(0,0,0,.15);
+  }
+  .u1 .unit-icon { background: #ffe082; }
+  .u2 .unit-icon { background: #a5d6a7; }
+  .u3 .unit-icon { background: #90caf9; }
+  .u4 .unit-icon { background: #f48fb1; }
+  .u5 .unit-icon { background: #ffcc80; }
+  .u6 .unit-icon { background: #b39ddb; }
+  .unit-name-en {
+    font-family: 'Fredoka', 'Baloo 2', 'Segoe UI', sans-serif;
+    font-size: clamp(14px, 4.1vw, 17px); font-weight: 600;
+    color: #37474f; line-height: 1.22; text-align: center;
+  }
+  .unit-name-ar { font-size: 13.5px; font-weight: 800; color: #546e7a; line-height: 1.3; }
+  .unit-weeks { font-size: 12.5px; font-weight: 700; color: #78909c; line-height: 1.3; }
+  .unit-stars { font-size: 14px; line-height: 1.2; }
+  /* ---------- game ---------- */
+  .progress-row { display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; }
+  .progress-label { font-size: 18px; font-weight: 900; color: #455a64; white-space: nowrap; }
+  .progress-track { flex: 1; height: 18px; border-radius: 999px; background: rgba(255,255,255,.75); box-shadow: inset 0 2px 4px rgba(0,0,0,.15); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #66bb6a, #43a047); transition: width .45s ease; }
+  .question-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: rgba(255,255,255,.94);
+    border-radius: 30px;
+    box-shadow: 0 6px 0 rgba(0,0,0,.12);
+    padding: 22px 18px;
+    margin-bottom: 14px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .question-text {
+    font-family: 'Fredoka', 'Baloo 2', 'Segoe UI', sans-serif;
+    font-size: clamp(25px, 7vw, 34px); font-weight: 600; line-height: 1.45;
+    color: #263238; text-align: center;
+  }
+  .question-text .emoji-run { white-space: nowrap; }
+  .listen-btn {
+    min-height: 60px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffb74d, #fb8c00);
+    color: #fff;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 900;
+    cursor: pointer;
+    padding: 10px 28px;
+    box-shadow: 0 5px 0 #e65100;
+  }
+  .listen-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #e65100; }
+  .choices { display: flex; flex-direction: column; gap: 12px; }
+  .choice-btn {
+    position: relative;
+    min-height: 66px;
+    border: 4px solid transparent;
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 5px 0 rgba(0,0,0,.16);
+    font-family: 'Fredoka', 'Baloo 2', 'Segoe UI', sans-serif;
+    font-size: clamp(22px, 6vw, 27px);
+    font-weight: 600;
+    color: #37474f;
+    cursor: pointer;
+    padding: 10px 16px;
+    line-height: 1.5;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .choice-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.16); }
+  .choice-btn:disabled { cursor: default; }
+  .choice-btn.speaking {
+    transform: scale(1.045);
+    border-color: #fb8c00;
+    box-shadow: 0 0 0 5px rgba(251,140,0,.35), 0 5px 0 rgba(0,0,0,.16);
+    background: #fff3e0;
+  }
+  .choice-btn.correct { background: #c8e6c9; border-color: #43a047; color: #1b5e20; }
+  .choice-btn.wrong   { background: #ffcdd2; border-color: #e53935; color: #b71c1c; }
+  .x-mark {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 14px;
+    transform: translateY(-50%) scale(0);
+    font-size: 46px;
+    font-weight: 900;
+    color: #d32f2f;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .x-mark.show { animation: xpop .35s cubic-bezier(.2,1.6,.4,1) forwards; }
+  @keyframes xpop { to { transform: translateY(-50%) scale(1); } }
+  /* ---------- feedback overlay ---------- */
+  .feedback {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 40;
+    padding: 20px;
+  }
+  .feedback[hidden] { display: none; }
+  .praise-word {
+    font-size: clamp(56px, 17vw, 92px);
+    font-weight: 900;
+    color: #2e7d32;
+    text-shadow: 0 4px 0 #fff, 0 8px 24px rgba(0,0,0,.25);
+    opacity: 0;
+  }
+  .praise-word.show { animation: praise-pop .5s cubic-bezier(.2,1.6,.4,1) forwards; }
+  @keyframes praise-pop {
+    0% { opacity: 0; transform: scale(.4) rotate(-6deg); }
+    60% { opacity: 1; transform: scale(1.12) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  .retry-msg {
+    font-size: clamp(32px, 9.5vw, 48px);
+    font-weight: 900;
+    color: #c62828;
+    background: rgba(255,255,255,.95);
+    border-radius: 999px;
+    padding: 12px 34px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.22);
+    opacity: 0;
+  }
+  .retry-msg.show { animation: praise-pop .45s cubic-bezier(.2,1.6,.4,1) forwards; }
+  /* ---------- end ---------- */
+  .end-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+  .end-content { display: flex; flex-direction: column; align-items: center; gap: 14px; opacity: 0; transition: opacity .15s ease; }
+  .end-content.show { opacity: 1; }
+  .end-emoji { font-size: 84px; line-height: 1; }
+  .end-title { font-size: clamp(28px, 8vw, 38px); font-weight: 900; color: #1565c0; margin: 0; line-height: 1.4; }
+  .end-message { font-size: 24px; font-weight: 800; color: #455a64; margin: 0; }
+  .end-stars { font-size: 54px; line-height: 1.2; letter-spacing: 6px; }
+  .end-score { font-size: 26px; font-weight: 900; color: #37474f; background: rgba(255,255,255,.9); border-radius: 999px; padding: 8px 30px; box-shadow: 0 4px 0 rgba(0,0,0,.12); }
+  .end-actions { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 340px; margin-top: 8px; }
+  .end-actions .big-btn { width: 100%; }
+  .secondary-btn {
+    min-height: 64px;
+    border: none;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #42a5f5, #1e88e5);
+    color: #fff;
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #1565c0;
+    padding: 10px 24px;
+  }
+  .secondary-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #1565c0; }
+  #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+  @media (prefers-reduced-motion: reduce) {
+    .start-emoji { animation: none; }
+    .praise-word.show, .retry-msg.show, .x-mark.show { animation-duration: .01s; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <button id="backBtn" class="icon-btn" type="button" aria-label="رجوع">رجوع ➜</button>
+    <div id="breadcrumb" class="breadcrumb" aria-live="polite"></div>
+    <button id="soundBtn" class="icon-btn" type="button" aria-label="إيقاف الصوت">🔊</button>
+  </div>
+
+  <!-- start / audio unlock -->
+  <section id="screen-start" class="screen active">
+    <div class="start-hero">
+      <div class="start-emoji" aria-hidden="true">🎒</div>
+      <h1 class="screen-title">الصف الأول الابتدائي</h1>
+      <p class="screen-subtitle">خريطة المنهج — العب وتعلّم</p>
+      <button id="startBtn" class="big-btn" type="button">ابدأ ▶</button>
+    </div>
+  </section>
+
+  <!-- subjects -->
+  <section id="screen-subjects" class="screen">
+    <h1 class="screen-title">الصف الأول الابتدائي</h1>
+    <p class="screen-subtitle">اختر المادة</p>
+    <div class="subject-grid" id="subjectGrid"></div>
+  </section>
+
+  <!-- terms -->
+  <section id="screen-terms" class="screen">
+    <h1 class="screen-title">اللغة الإنجليزية 🔤</h1>
+    <p class="screen-subtitle">اختر الترم</p>
+    <div class="term-list">
+      <button id="term1Btn" class="term-btn" type="button">الترم الأول</button>
+      <button class="term-btn" type="button" disabled>الترم الثاني<span class="soon-badge">قريباً</span></button>
+    </div>
+  </section>
+
+  <!-- unit map -->
+  <section id="screen-map" class="screen">
+    <h1 class="screen-title">خريطة الوحدات 🗺️</h1>
+    <p class="screen-subtitle">اختر وحدة والعب</p>
+    <div class="map-wrap" id="mapWrap">
+      <svg class="map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 72 6 C 30 16, 28 30, 68 40 C 96 47, 30 58, 34 72 C 37 84, 62 88, 70 96"
+              fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- game -->
+  <section id="screen-game" class="screen">
+    <div class="progress-row">
+      <div class="progress-label" id="progressLabel"></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="question-card">
+      <div class="question-text" id="questionText"></div>
+      <button id="listenBtn" class="listen-btn" type="button">🔊 اسمع السؤال</button>
+    </div>
+    <div class="choices" id="choices"></div>
+  </section>
+
+  <!-- end of unit -->
+  <section id="screen-end" class="screen">
+    <div class="end-wrap">
+      <div class="end-content" id="endContent">
+        <div class="end-emoji" id="endEmoji" aria-hidden="true">🏆</div>
+        <h1 class="end-title" id="endTitle"></h1>
+        <div class="end-stars" id="endStars" aria-hidden="true"></div>
+        <div class="end-score" id="endScore"></div>
+        <p class="end-message" id="endMessage"></p>
+      </div>
+      <div class="end-actions">
+        <button id="againBtn" class="big-btn" type="button">العب مرة أخرى 🔁</button>
+        <button id="toMapBtn" class="secondary-btn" type="button">رجوع إلى الخريطة 🗺️</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="feedback" id="feedback" hidden>
+  <div class="praise-word" id="praiseWord" hidden></div>
+  <div class="retry-msg" id="retryMsg" hidden>حاول مرة أخرى 💪</div>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+'use strict';
+/* ================= data (generated verbatim from Hassan's spec) ================= */
+const UNITS = [
+ {
+  "name": "Unit 1: Welcome to My School",
+  "arabic": "الوحدة الأولى: مرحباً بمدرستي",
+  "icon": "🏫",
+  "weeks": "١–٢",
+  "questions": [
+   {
+    "id": "en1-u1q01",
+    "text": "Which word starts with T?",
+    "choices": [
+     "table",
+     "sun",
+     "bag"
+    ],
+    "correctAnswer": "table",
+    "clip": "en1-u1q01.mp3",
+    "choiceClips": [
+     "en1-u1q01a.mp3",
+     "en1-u1q01b.mp3",
+     "en1-u1q01c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u1q02",
+    "text": "Which word starts with I?",
+    "choices": [
+     "ink",
+     "tree",
+     "desk"
+    ],
+    "correctAnswer": "ink",
+    "clip": "en1-u1q02.mp3",
+    "choiceClips": [
+     "en1-u1q02a.mp3",
+     "en1-u1q02b.mp3",
+     "en1-u1q02c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u1q03",
+    "text": "What's this? 🍅",
+    "choices": [
+     "tomato",
+     "tiger",
+     "teacher"
+    ],
+    "correctAnswer": "tomato",
+    "clip": "en1-u1q03.mp3",
+    "choiceClips": [
+     "en1-u1q03a.mp3",
+     "en1-u1q03b.mp3",
+     "en1-u1q03c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u1q04",
+    "text": "What's this? 🪑",
+    "choices": [
+     "chair",
+     "pencil",
+     "book"
+    ],
+    "correctAnswer": "chair",
+    "clip": "en1-u1q04.mp3",
+    "choiceClips": [
+     "en1-u1q04a.mp3",
+     "en1-u1q04b.mp3",
+     "en1-u1q04c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u1q05",
+    "text": "Sit ...",
+    "choices": [
+     "down",
+     "up",
+     "open"
+    ],
+    "correctAnswer": "down",
+    "clip": "en1-u1q05.mp3",
+    "choiceClips": [
+     "en1-u1q05a.mp3",
+     "en1-u1q05b.mp3",
+     "en1-u1q05c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u1q06",
+    "text": "Stand ...",
+    "choices": [
+     "up",
+     "down",
+     "books"
+    ],
+    "correctAnswer": "up",
+    "clip": "en1-u1q06.mp3",
+    "choiceClips": [
+     "en1-u1q06a.mp3",
+     "en1-u1q06b.mp3",
+     "en1-u1q06c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u1q07",
+    "text": "Open your ...",
+    "choices": [
+     "books",
+     "bag",
+     "chair"
+    ],
+    "correctAnswer": "books",
+    "clip": "en1-u1q07.mp3",
+    "choiceClips": [
+     "en1-u1q07a.mp3",
+     "en1-u1q07b.mp3",
+     "en1-u1q07c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u1q08",
+    "text": "Hello! What's your name?",
+    "choices": [
+     "My name is Hana.",
+     "Goodbye!",
+     "Sit down."
+    ],
+    "correctAnswer": "My name is Hana.",
+    "clip": "en1-u1q08.mp3",
+    "choiceClips": [
+     "en1-u1q08a.mp3",
+     "en1-u1q08b.mp3",
+     "en1-u1q08c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u1q09",
+    "text": "We are ...",
+    "choices": [
+     "friends",
+     "desks",
+     "chairs"
+    ],
+    "correctAnswer": "friends",
+    "clip": "en1-u1q09.mp3",
+    "choiceClips": [
+     "en1-u1q09a.mp3",
+     "en1-u1q09b.mp3",
+     "en1-u1q09c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u1q10",
+    "text": "Which word does not start with T?",
+    "choices": [
+     "sun",
+     "table",
+     "tree"
+    ],
+    "correctAnswer": "sun",
+    "clip": "en1-u1q10.mp3",
+    "choiceClips": [
+     "en1-u1q10a.mp3",
+     "en1-u1q10b.mp3",
+     "en1-u1q10c.mp3"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Unit 2: The Garden of Colors and Shapes",
+  "arabic": "الوحدة الثانية: حديقة الألوان والأشكال",
+  "icon": "🌷",
+  "weeks": "٣–٤",
+  "questions": [
+   {
+    "id": "en1-u2q01",
+    "text": "Which word starts with S?",
+    "choices": [
+     "sun",
+     "ant",
+     "tree"
+    ],
+    "correctAnswer": "sun",
+    "clip": "en1-u2q01.mp3",
+    "choiceClips": [
+     "en1-u2q01a.mp3",
+     "en1-u2q01b.mp3",
+     "en1-u2q01c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u2q02",
+    "text": "Which word starts with A?",
+    "choices": [
+     "apple",
+     "snake",
+     "star"
+    ],
+    "correctAnswer": "apple",
+    "clip": "en1-u2q02.mp3",
+    "choiceClips": [
+     "en1-u2q02a.mp3",
+     "en1-u2q02b.mp3",
+     "en1-u2q02c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u2q03",
+    "text": "What's this? ☀️",
+    "choices": [
+     "sun",
+     "star",
+     "snake"
+    ],
+    "correctAnswer": "sun",
+    "clip": "en1-u2q03.mp3",
+    "choiceClips": [
+     "en1-u2q03a.mp3",
+     "en1-u2q03b.mp3",
+     "en1-u2q03c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u2q04",
+    "text": "What color is the sky?",
+    "choices": [
+     "blue",
+     "red",
+     "green"
+    ],
+    "correctAnswer": "blue",
+    "clip": "en1-u2q04.mp3",
+    "choiceClips": [
+     "en1-u2q04a.mp3",
+     "en1-u2q04b.mp3",
+     "en1-u2q04c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u2q05",
+    "text": "What color is the grass?",
+    "choices": [
+     "green",
+     "blue",
+     "yellow"
+    ],
+    "correctAnswer": "green",
+    "clip": "en1-u2q05.mp3",
+    "choiceClips": [
+     "en1-u2q05a.mp3",
+     "en1-u2q05b.mp3",
+     "en1-u2q05c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u2q06",
+    "text": "What shape is this? 🔺",
+    "choices": [
+     "triangle",
+     "circle",
+     "square"
+    ],
+    "correctAnswer": "triangle",
+    "clip": "en1-u2q06.mp3",
+    "choiceClips": [
+     "en1-u2q06a.mp3",
+     "en1-u2q06b.mp3",
+     "en1-u2q06c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u2q07",
+    "text": "What shape is this? 🔵",
+    "choices": [
+     "circle",
+     "square",
+     "triangle"
+    ],
+    "correctAnswer": "circle",
+    "clip": "en1-u2q07.mp3",
+    "choiceClips": [
+     "en1-u2q07a.mp3",
+     "en1-u2q07b.mp3",
+     "en1-u2q07c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u2q08",
+    "text": "I can see a ... 🦋",
+    "choices": [
+     "butterfly",
+     "bird",
+     "flower"
+    ],
+    "correctAnswer": "butterfly",
+    "clip": "en1-u2q08.mp3",
+    "choiceClips": [
+     "en1-u2q08a.mp3",
+     "en1-u2q08b.mp3",
+     "en1-u2q08c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u2q09",
+    "text": "Which word does not start with S?",
+    "choices": [
+     "ant",
+     "snake",
+     "star"
+    ],
+    "correctAnswer": "ant",
+    "clip": "en1-u2q09.mp3",
+    "choiceClips": [
+     "en1-u2q09a.mp3",
+     "en1-u2q09b.mp3",
+     "en1-u2q09c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u2q10",
+    "text": "The flower is ... 🌹",
+    "choices": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "correctAnswer": "red",
+    "clip": "en1-u2q10.mp3",
+    "choiceClips": [
+     "en1-u2q10a.mp3",
+     "en1-u2q10b.mp3",
+     "en1-u2q10c.mp3"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Unit 3: I Love My Family",
+  "arabic": "الوحدة الثالثة: أحب أسرتي",
+  "icon": "👨‍👩‍👧",
+  "weeks": "٥ و٧",
+  "questions": [
+   {
+    "id": "en1-u3q01",
+    "text": "Who's this? 👨",
+    "choices": [
+     "father",
+     "mother",
+     "sister"
+    ],
+    "correctAnswer": "father",
+    "clip": "en1-u3q01.mp3",
+    "choiceClips": [
+     "en1-u3q01a.mp3",
+     "en1-u3q01b.mp3",
+     "en1-u3q01c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u3q02",
+    "text": "Who's this? 👵",
+    "choices": [
+     "grandmother",
+     "grandfather",
+     "brother"
+    ],
+    "correctAnswer": "grandmother",
+    "clip": "en1-u3q02.mp3",
+    "choiceClips": [
+     "en1-u3q02a.mp3",
+     "en1-u3q02b.mp3",
+     "en1-u3q02c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u3q03",
+    "text": "I have 2 ... 👧👧",
+    "choices": [
+     "sisters",
+     "brothers",
+     "fathers"
+    ],
+    "correctAnswer": "sisters",
+    "clip": "en1-u3q03.mp3",
+    "choiceClips": [
+     "en1-u3q03a.mp3",
+     "en1-u3q03b.mp3",
+     "en1-u3q03c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u3q04",
+    "text": "Which word starts with N?",
+    "choices": [
+     "nose",
+     "hat",
+     "pencil"
+    ],
+    "correctAnswer": "nose",
+    "clip": "en1-u3q04.mp3",
+    "choiceClips": [
+     "en1-u3q04a.mp3",
+     "en1-u3q04b.mp3",
+     "en1-u3q04c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u3q05",
+    "text": "Which word starts with P?",
+    "choices": [
+     "pizza",
+     "door",
+     "net"
+    ],
+    "correctAnswer": "pizza",
+    "clip": "en1-u3q05.mp3",
+    "choiceClips": [
+     "en1-u3q05a.mp3",
+     "en1-u3q05b.mp3",
+     "en1-u3q05c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u3q06",
+    "text": "Which word starts with H?",
+    "choices": [
+     "horse",
+     "dog",
+     "panda"
+    ],
+    "correctAnswer": "horse",
+    "clip": "en1-u3q06.mp3",
+    "choiceClips": [
+     "en1-u3q06a.mp3",
+     "en1-u3q06b.mp3",
+     "en1-u3q06c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u3q07",
+    "text": "Which word starts with D?",
+    "choices": [
+     "dog",
+     "hat",
+     "nose"
+    ],
+    "correctAnswer": "dog",
+    "clip": "en1-u3q07.mp3",
+    "choiceClips": [
+     "en1-u3q07a.mp3",
+     "en1-u3q07b.mp3",
+     "en1-u3q07c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u3q08",
+    "text": "How many? 🍎🍎🍎",
+    "choices": [
+     "3",
+     "2",
+     "5"
+    ],
+    "correctAnswer": "3",
+    "clip": "en1-u3q08.mp3",
+    "choiceClips": [
+     "en1-u3q08a.mp3",
+     "en1-u3q08b.mp3",
+     "en1-u3q08c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u3q09",
+    "text": "How many? 🌸🌸🌸🌸🌸",
+    "choices": [
+     "5",
+     "3",
+     "4"
+    ],
+    "correctAnswer": "5",
+    "clip": "en1-u3q09.mp3",
+    "choiceClips": [
+     "en1-u3q09a.mp3",
+     "en1-u3q09b.mp3",
+     "en1-u3q09c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u3q10",
+    "text": "This is my ... 👩",
+    "choices": [
+     "mother",
+     "father",
+     "brother"
+    ],
+    "correctAnswer": "mother",
+    "clip": "en1-u3q10.mp3",
+    "choiceClips": [
+     "en1-u3q10a.mp3",
+     "en1-u3q10b.mp3",
+     "en1-u3q10c.mp3"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Unit 4: My Body and My Senses",
+  "arabic": "الوحدة الرابعة: جسمي وحواسي",
+  "icon": "👁️",
+  "weeks": "٨–٩",
+  "questions": [
+   {
+    "id": "en1-u4q01",
+    "text": "I have 2 ... 👀",
+    "choices": [
+     "eyes",
+     "ears",
+     "hands"
+    ],
+    "correctAnswer": "eyes",
+    "clip": "en1-u4q01.mp3",
+    "choiceClips": [
+     "en1-u4q01a.mp3",
+     "en1-u4q01b.mp3",
+     "en1-u4q01c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u4q02",
+    "text": "I have 1 ... 👃",
+    "choices": [
+     "nose",
+     "mouth",
+     "ear"
+    ],
+    "correctAnswer": "nose",
+    "clip": "en1-u4q02.mp3",
+    "choiceClips": [
+     "en1-u4q02a.mp3",
+     "en1-u4q02b.mp3",
+     "en1-u4q02c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u4q03",
+    "text": "I can see with my ...",
+    "choices": [
+     "eyes",
+     "ears",
+     "hands"
+    ],
+    "correctAnswer": "eyes",
+    "clip": "en1-u4q03.mp3",
+    "choiceClips": [
+     "en1-u4q03a.mp3",
+     "en1-u4q03b.mp3",
+     "en1-u4q03c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u4q04",
+    "text": "I can hear with my ...",
+    "choices": [
+     "ears",
+     "eyes",
+     "tongue"
+    ],
+    "correctAnswer": "ears",
+    "clip": "en1-u4q04.mp3",
+    "choiceClips": [
+     "en1-u4q04a.mp3",
+     "en1-u4q04b.mp3",
+     "en1-u4q04c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u4q05",
+    "text": "I can taste with my ...",
+    "choices": [
+     "tongue",
+     "nose",
+     "hands"
+    ],
+    "correctAnswer": "tongue",
+    "clip": "en1-u4q05.mp3",
+    "choiceClips": [
+     "en1-u4q05a.mp3",
+     "en1-u4q05b.mp3",
+     "en1-u4q05c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u4q06",
+    "text": "I can smell with my ...",
+    "choices": [
+     "nose",
+     "ears",
+     "eyes"
+    ],
+    "correctAnswer": "nose",
+    "clip": "en1-u4q06.mp3",
+    "choiceClips": [
+     "en1-u4q06a.mp3",
+     "en1-u4q06b.mp3",
+     "en1-u4q06c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u4q07",
+    "text": "Which word starts with R?",
+    "choices": [
+     "red",
+     "egg",
+     "cat"
+    ],
+    "correctAnswer": "red",
+    "clip": "en1-u4q07.mp3",
+    "choiceClips": [
+     "en1-u4q07a.mp3",
+     "en1-u4q07b.mp3",
+     "en1-u4q07c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u4q08",
+    "text": "Which word starts with E?",
+    "choices": [
+     "egg",
+     "cake",
+     "rabbit"
+    ],
+    "correctAnswer": "egg",
+    "clip": "en1-u4q08.mp3",
+    "choiceClips": [
+     "en1-u4q08a.mp3",
+     "en1-u4q08b.mp3",
+     "en1-u4q08c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u4q09",
+    "text": "Which word starts with C?",
+    "choices": [
+     "cake",
+     "king",
+     "red"
+    ],
+    "correctAnswer": "cake",
+    "clip": "en1-u4q09.mp3",
+    "choiceClips": [
+     "en1-u4q09a.mp3",
+     "en1-u4q09b.mp3",
+     "en1-u4q09c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u4q10",
+    "text": "Which word starts with K?",
+    "choices": [
+     "king",
+     "cat",
+     "egg"
+    ],
+    "correctAnswer": "king",
+    "clip": "en1-u4q10.mp3",
+    "choiceClips": [
+     "en1-u4q10a.mp3",
+     "en1-u4q10b.mp3",
+     "en1-u4q10c.mp3"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Unit 5: On the Farm",
+  "arabic": "الوحدة الخامسة: في المزرعة",
+  "icon": "🐄",
+  "weeks": "١٠–١١",
+  "questions": [
+   {
+    "id": "en1-u5q01",
+    "text": "What's this? 🐄",
+    "choices": [
+     "cow",
+     "horse",
+     "duck"
+    ],
+    "correctAnswer": "cow",
+    "clip": "en1-u5q01.mp3",
+    "choiceClips": [
+     "en1-u5q01a.mp3",
+     "en1-u5q01b.mp3",
+     "en1-u5q01c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u5q02",
+    "text": "What's this? 🐔",
+    "choices": [
+     "chicken",
+     "duck",
+     "cow"
+    ],
+    "correctAnswer": "chicken",
+    "clip": "en1-u5q02.mp3",
+    "choiceClips": [
+     "en1-u5q02a.mp3",
+     "en1-u5q02b.mp3",
+     "en1-u5q02c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u5q03",
+    "text": "The cow is ...",
+    "choices": [
+     "big",
+     "small",
+     "red"
+    ],
+    "correctAnswer": "big",
+    "clip": "en1-u5q03.mp3",
+    "choiceClips": [
+     "en1-u5q03a.mp3",
+     "en1-u5q03b.mp3",
+     "en1-u5q03c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u5q04",
+    "text": "The duck is ...",
+    "choices": [
+     "small",
+     "big",
+     "blue"
+    ],
+    "correctAnswer": "small",
+    "clip": "en1-u5q04.mp3",
+    "choiceClips": [
+     "en1-u5q04a.mp3",
+     "en1-u5q04b.mp3",
+     "en1-u5q04c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u5q05",
+    "text": "Which word starts with M?",
+    "choices": [
+     "milk",
+     "grapes",
+     "fish"
+    ],
+    "correctAnswer": "milk",
+    "clip": "en1-u5q05.mp3",
+    "choiceClips": [
+     "en1-u5q05a.mp3",
+     "en1-u5q05b.mp3",
+     "en1-u5q05c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u5q06",
+    "text": "Which word starts with G?",
+    "choices": [
+     "goat",
+     "moon",
+     "fan"
+    ],
+    "correctAnswer": "goat",
+    "clip": "en1-u5q06.mp3",
+    "choiceClips": [
+     "en1-u5q06a.mp3",
+     "en1-u5q06b.mp3",
+     "en1-u5q06c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u5q07",
+    "text": "Which word starts with O?",
+    "choices": [
+     "octopus",
+     "fish",
+     "goat"
+    ],
+    "correctAnswer": "octopus",
+    "clip": "en1-u5q07.mp3",
+    "choiceClips": [
+     "en1-u5q07a.mp3",
+     "en1-u5q07b.mp3",
+     "en1-u5q07c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u5q08",
+    "text": "Which word starts with F?",
+    "choices": [
+     "fish",
+     "octopus",
+     "milk"
+    ],
+    "correctAnswer": "fish",
+    "clip": "en1-u5q08.mp3",
+    "choiceClips": [
+     "en1-u5q08a.mp3",
+     "en1-u5q08b.mp3",
+     "en1-u5q08c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u5q09",
+    "text": "How many? 🐤🐤🐤🐤🐤🐤",
+    "choices": [
+     "6",
+     "5",
+     "7"
+    ],
+    "correctAnswer": "6",
+    "clip": "en1-u5q09.mp3",
+    "choiceClips": [
+     "en1-u5q09a.mp3",
+     "en1-u5q09b.mp3",
+     "en1-u5q09c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u5q10",
+    "text": "How many? ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐",
+    "choices": [
+     "10",
+     "8",
+     "9"
+    ],
+    "correctAnswer": "10",
+    "clip": "en1-u5q10.mp3",
+    "choiceClips": [
+     "en1-u5q10a.mp3",
+     "en1-u5q10b.mp3",
+     "en1-u5q10c.mp3"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Unit 6: Animals Around Me",
+  "arabic": "الوحدة السادسة: الحيوانات من حولي",
+  "icon": "🦁",
+  "weeks": "١٣–١٤",
+  "questions": [
+   {
+    "id": "en1-u6q01",
+    "text": "What's this? 🦁",
+    "choices": [
+     "lion",
+     "tiger",
+     "monkey"
+    ],
+    "correctAnswer": "lion",
+    "clip": "en1-u6q01.mp3",
+    "choiceClips": [
+     "en1-u6q01a.mp3",
+     "en1-u6q01b.mp3",
+     "en1-u6q01c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u6q02",
+    "text": "What's this? 🐘",
+    "choices": [
+     "elephant",
+     "giraffe",
+     "snake"
+    ],
+    "correctAnswer": "elephant",
+    "clip": "en1-u6q02.mp3",
+    "choiceClips": [
+     "en1-u6q02a.mp3",
+     "en1-u6q02b.mp3",
+     "en1-u6q02c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u6q03",
+    "text": "Where is the monkey? 🐒🌳",
+    "choices": [
+     "in the tree",
+     "under the chair",
+     "on the table"
+    ],
+    "correctAnswer": "in the tree",
+    "clip": "en1-u6q03.mp3",
+    "choiceClips": [
+     "en1-u6q03a.mp3",
+     "en1-u6q03b.mp3",
+     "en1-u6q03c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u6q04",
+    "text": "The bird is ... the cage.",
+    "choices": [
+     "in",
+     "on",
+     "under"
+    ],
+    "correctAnswer": "in",
+    "clip": "en1-u6q04.mp3",
+    "choiceClips": [
+     "en1-u6q04a.mp3",
+     "en1-u6q04b.mp3",
+     "en1-u6q04c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u6q05",
+    "text": "The dog is ... the couch.",
+    "choices": [
+     "on",
+     "in",
+     "under"
+    ],
+    "correctAnswer": "on",
+    "clip": "en1-u6q05.mp3",
+    "choiceClips": [
+     "en1-u6q05a.mp3",
+     "en1-u6q05b.mp3",
+     "en1-u6q05c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u6q06",
+    "text": "The turtle is ... the table.",
+    "choices": [
+     "under",
+     "on",
+     "in"
+    ],
+    "correctAnswer": "under",
+    "clip": "en1-u6q06.mp3",
+    "choiceClips": [
+     "en1-u6q06a.mp3",
+     "en1-u6q06b.mp3",
+     "en1-u6q06c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u6q07",
+    "text": "Which word starts with B?",
+    "choices": [
+     "ball",
+     "lamp",
+     "jar"
+    ],
+    "correctAnswer": "ball",
+    "clip": "en1-u6q07.mp3",
+    "choiceClips": [
+     "en1-u6q07a.mp3",
+     "en1-u6q07b.mp3",
+     "en1-u6q07c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u6q08",
+    "text": "Which word starts with L?",
+    "choices": [
+     "leaf",
+     "ball",
+     "umbrella"
+    ],
+    "correctAnswer": "leaf",
+    "clip": "en1-u6q08.mp3",
+    "choiceClips": [
+     "en1-u6q08a.mp3",
+     "en1-u6q08b.mp3",
+     "en1-u6q08c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u6q09",
+    "text": "Which word starts with U?",
+    "choices": [
+     "umbrella",
+     "jar",
+     "lion"
+    ],
+    "correctAnswer": "umbrella",
+    "clip": "en1-u6q09.mp3",
+    "choiceClips": [
+     "en1-u6q09a.mp3",
+     "en1-u6q09b.mp3",
+     "en1-u6q09c.mp3"
+    ]
+   },
+   {
+    "id": "en1-u6q10",
+    "text": "Which word starts with J?",
+    "choices": [
+     "jar",
+     "under",
+     "boy"
+    ],
+    "correctAnswer": "jar",
+    "clip": "en1-u6q10.mp3",
+    "choiceClips": [
+     "en1-u6q10a.mp3",
+     "en1-u6q10b.mp3",
+     "en1-u6q10c.mp3"
+    ]
+   }
+  ]
+ }
+];
+const SUBJECTS = [
+  { name: 'اللغة العربية', icon: '📖', cls: 'c-arabic', playable: false },
+  { name: 'الرياضيات', icon: '🔢', cls: 'c-math', playable: false },
+  { name: 'اللغة الإنجليزية', icon: '🔤', cls: 'c-english', playable: true },
+  { name: 'التربية الدينية', icon: '🕌', cls: 'c-religion', playable: false },
+  { name: 'التربية البدنية', icon: '⚽', cls: 'c-sport', playable: false },
+  { name: 'التوكاتسو والأنشطة', icon: '🎨', cls: 'c-activity', playable: false }
+];
+const PRAISE = [
+  { clip: 'praise1.mp3', word: 'برافو!' },
+  { clip: 'praise2.mp3', word: 'أحسنت!' },
+  { clip: 'praise3.mp3', word: 'جيد!' },
+  { clip: 'praise4.mp3', word: 'رائع!' }
+];
+/* Fallback pacing when sound is off (spec §6) */
+const FALLBACK = { question: 6000, choice: 1400, praise: 1500, retry: 2500, closing: 4000 };
+const HOLD = { praise: 400, retry: 600, closing: 800 };
+const CHOICE_GAP = 250;
+
+const $ = (id) => document.getElementById(id);
+const arNum = (n) => String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* ================= AudioController (spec §7) =================
+   One object owns every sound. Only one clip plays at a time.
+   onStart fires from the 'playing' event; onEnded from 'ended'.
+   A generation counter drops callbacks of cancelled clips.
+   Missing/failed clip = zero-length: reveal + fallback duration. */
+const AudioController = (() => {
+  const cache = new Map();
+  let current = null;      // { el, gen, resolve, timer, cleanup, started }
+  let generation = 0;
+  let muted = false;
+  let actx = null;
+  let jingleNodes = [];
+
+  function getEl(name) {
+    if (!cache.has(name)) {
+      const el = new Audio('audio/' + name);
+      el.preload = 'auto';
+      cache.set(name, el);
+    }
+    return cache.get(name);
+  }
+  function preload(names) {
+    names.forEach((n) => { try { getEl(n).load(); } catch (e) { /* silent */ } });
+  }
+  function stopJingle() {
+    jingleNodes.forEach((n) => { try { n.stop(); } catch (e) { /* already stopped */ } });
+    jingleNodes = [];
+  }
+  function settleCurrent(reason) {
+    if (!current) return;
+    const c = current;
+    current = null;
+    if (c.timer) clearTimeout(c.timer);
+    if (c.cleanup) c.cleanup();
+    if (c.el) { try { c.el.pause(); c.el.currentTime = 0; } catch (e) { /* silent */ } }
+    c.resolve(reason);
+  }
+  /* play(name, { onStart, fallbackMs }) -> Promise<'ended'|'superseded'|'stopped'|'toggled'> */
+  function play(name, opts) {
+    const o = opts || {};
+    const onStart = o.onStart || null;
+    const fallbackMs = (typeof o.fallbackMs === 'number') ? o.fallbackMs : 1500;
+    generation += 1;
+    const gen = generation;
+    settleCurrent('superseded');
+    stopJingle();
+    return new Promise((resolve) => {
+      if (muted) {
+        const c = { el: null, gen, resolve, timer: null, cleanup: null, started: true };
+        current = c;
+        if (onStart) onStart();
+        c.timer = setTimeout(() => { if (current === c) { current = null; resolve('ended'); } }, fallbackMs);
+        return;
+      }
+      const el = getEl(name);
+      const c = { el, gen, resolve, timer: null, cleanup: null, started: false };
+      current = c;
+      const cleanup = () => {
+        el.removeEventListener('playing', onPlaying);
+        el.removeEventListener('ended', onEnded);
+        el.removeEventListener('error', onError);
+      };
+      c.cleanup = cleanup;
+      const settle = (reason) => {
+        if (current !== c) return;
+        current = null;
+        cleanup();
+        if (c.timer) clearTimeout(c.timer);
+        resolve(reason);
+      };
+      const startFallback = () => {
+        cleanup();
+        if (!c.started) { c.started = true; if (onStart) onStart(); }
+        c.timer = setTimeout(() => settle('ended'), fallbackMs);
+      };
+      function onPlaying() {
+        if (gen !== generation || current !== c) return;
+        if (!c.started) { c.started = true; if (onStart) onStart(); }
+      }
+      function onEnded() {
+        if (gen !== generation || current !== c) return;
+        settle('ended');
+      }
+      function onError() {
+        if (gen !== generation || current !== c) return;
+        if (c.started) settle('ended'); else startFallback();
+      }
+      el.addEventListener('playing', onPlaying);
+      el.addEventListener('ended', onEnded);
+      el.addEventListener('error', onError);
+      try { el.currentTime = 0; } catch (e) { /* not loaded yet */ }
+      let p = null;
+      try { p = el.play(); } catch (e) { p = null; }
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => { if (gen === generation && current === c && !c.started) startFallback(); });
+      }
+    });
+  }
+  function stop() {           /* navigation / abort: pending sequence wakes and exits */
+    generation += 1;
+    settleCurrent('stopped');
+    stopJingle();
+  }
+  function setMuted(m) {      /* toggle: stop at once, pacing continues on fallback */
+    muted = !!m;
+    generation += 1;
+    settleCurrent('toggled');
+    stopJingle();
+  }
+  function isMuted() { return muted; }
+  function ensureCtx() {
+    if (!actx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { try { actx = new AC(); } catch (e) { actx = null; } }
+    }
+    return actx;
+  }
+  /* Called directly inside the first tap handler (iOS gesture rule). */
+  function unlock() {
+    const ctx = ensureCtx();
+    if (ctx && ctx.state === 'suspended') { try { ctx.resume(); } catch (e) { /* silent */ } }
+    if (!muted) play('silence.mp3', { fallbackMs: 400 });
+  }
+  function playJingle(kind) {
+    if (muted) return;
+    const ctx = ensureCtx();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) { /* silent */ } }
+    stopJingle();
+    const notes = (kind === 'happy')
+      ? [[523.25, 0], [659.25, 0.11], [783.99, 0.22], [1046.5, 0.33]]
+      : [[220, 0], [196, 0.18]];
+    const t0 = ctx.currentTime + 0.01;
+    notes.forEach(([freq, at]) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const start = t0 + at;
+      const dur = (kind === 'happy') ? 0.32 : 0.3;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.16, start + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + dur + 0.05);
+      jingleNodes.push(osc);
+    });
+  }
+  return { play, stop, setMuted, isMuted, preload, unlock, playJingle };
+})();
+
+/* ================= confetti (inline, no CDN) ================= */
+const Confetti = (() => {
+  const canvas = $('confetti');
+  const ctx = canvas.getContext('2d');
+  let parts = [];
+  let raf = null;
+  const COLORS = ['#ef5350', '#ffb300', '#66bb6a', '#42a5f5', '#ab47bc', '#ec407a', '#ffee58'];
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize);
+  resize();
+  function burst(count) {
+    const n = count || 90;
+    for (let i = 0; i < n; i++) {
+      parts.push({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.35,
+        w: 6 + Math.random() * 7,
+        h: 8 + Math.random() * 9,
+        vy: 2.2 + Math.random() * 3.2,
+        vx: -1.4 + Math.random() * 2.8,
+        rot: Math.random() * Math.PI,
+        vr: -0.12 + Math.random() * 0.24,
+        color: COLORS[(Math.random() * COLORS.length) | 0]
+      });
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    parts = parts.filter((p) => p.y < canvas.height + 30);
+    parts.forEach((p) => {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (parts.length) { raf = requestAnimationFrame(tick); }
+    else { raf = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+  }
+  return { burst };
+})();
+
+/* ================= state & navigation ================= */
+const state = {
+  screen: 'start',
+  unitIndex: 0,
+  qIndex: 0,
+  score: 0,
+  attempted: false,     // current question already tried (first-try scoring)
+  locked: false,        // choices locked while feedback/advance runs
+  displayed: [],        // [{ value, clip, btn }] in display order
+  seq: 0                // sequence token: bump to abort listen/feedback chains
+};
+const BREADCRUMBS = {
+  start: 'الصف الأول',
+  subjects: 'الصف الأول',
+  terms: 'الصف الأول ← اللغة الإنجليزية',
+  map: 'الصف الأول ← اللغة الإنجليزية ← الترم الأول',
+  game: () => 'الصف الأول ← اللغة الإنجليزية ← الترم الأول ← <span dir="ltr">' + UNITS[state.unitIndex].name + '</span>',
+  end: () => 'الصف الأول ← اللغة الإنجليزية ← الترم الأول ← <span dir="ltr">' + UNITS[state.unitIndex].name + '</span>'
+};
+function showScreen(name) {
+  state.screen = name;
+  ['start', 'subjects', 'terms', 'map', 'game', 'end'].forEach((s) => {
+    $('screen-' + s).classList.toggle('active', s === name);
+  });
+  const crumb = BREADCRUMBS[name];
+  $('breadcrumb').innerHTML = (typeof crumb === 'function') ? crumb() : crumb;
+  $('backBtn').style.visibility = (name === 'start') ? 'hidden' : 'visible';
+}
+function abortSequences() {
+  state.seq += 1;
+  AudioController.stop();
+  hideFeedback();
+  clearHighlights();
+}
+$('backBtn').addEventListener('click', () => {
+  abortSequences();
+  if (state.screen === 'subjects') showScreen('start');
+  else if (state.screen === 'terms') showScreen('subjects');
+  else if (state.screen === 'map') showScreen('terms');
+  else if (state.screen === 'game' || state.screen === 'end') { renderMap(); showScreen('map'); }
+});
+$('soundBtn').addEventListener('click', () => {
+  const m = !AudioController.isMuted();
+  AudioController.setMuted(m);
+  $('soundBtn').textContent = m ? '🔇' : '🔊';
+  $('soundBtn').setAttribute('aria-label', m ? 'تشغيل الصوت' : 'إيقاف الصوت');
+});
+
+/* ================= subjects / terms / map ================= */
+function renderSubjects() {
+  const grid = $('subjectGrid');
+  grid.innerHTML = '';
+  SUBJECTS.forEach((s) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'subject-card ' + s.cls;
+    b.innerHTML = '<span class="s-icon" aria-hidden="true">' + s.icon + '</span>' +
+                  '<span class="s-name">' + s.name + '</span>' +
+                  (s.playable ? '' : '<span class="soon-badge">قريباً</span>');
+    if (s.playable) {
+      b.addEventListener('click', () => showScreen('terms'));
+    } else {
+      b.disabled = true;
+      b.setAttribute('aria-disabled', 'true');
+    }
+    grid.appendChild(b);
+  });
+}
+function bestStars() {
+  try { return JSON.parse(localStorage.getItem('grade1-english-best-stars') || '{}'); }
+  catch (e) { return {}; }
+}
+function saveBestStars(unitIdx, stars) {
+  try {
+    const all = bestStars();
+    if (!all[unitIdx] || stars > all[unitIdx]) {
+      all[unitIdx] = stars;
+      localStorage.setItem('grade1-english-best-stars', JSON.stringify(all));
+    }
+  } catch (e) { /* storage unavailable: game continues */ }
+}
+function renderMap() {
+  const wrap = $('mapWrap');
+  wrap.querySelectorAll('.unit-stop').forEach((el) => el.remove());
+  const best = bestStars();
+  UNITS.forEach((unit, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'unit-stop u' + (i + 1);
+    const stars = best[i] || 0;
+    b.innerHTML =
+      '<span class="unit-num" aria-hidden="true">' + arNum(i + 1) + '</span>' +
+      '<span class="unit-icon" aria-hidden="true">' + unit.icon + '</span>' +
+      '<span class="unit-name-en" dir="ltr">' + unit.name + '</span>' +
+      '<span class="unit-name-ar">' + unit.arabic + '</span>' +
+      '<span class="unit-weeks">الأسابيع ' + unit.weeks +
+        (stars ? ' <span class="unit-stars" aria-hidden="true">' + '⭐'.repeat(stars) + '</span>' : '') +
+      '</span>';
+    b.addEventListener('click', () => startUnit(i));
+    wrap.appendChild(b);
+  });
+}
+$('term1Btn').addEventListener('click', () => { renderMap(); showScreen('map'); });
+$('startBtn').addEventListener('click', () => {
+  AudioController.unlock();   /* silence.mp3 + resume() inside the tap handler */
+  AudioController.preload(['praise1.mp3', 'praise2.mp3', 'praise3.mp3', 'praise4.mp3',
+                           'wrong.mp3', 'end_good.mp3', 'end_ok.mp3', 'end_retry.mp3']);
+  showScreen('subjects');
+});
+
+/* ================= game ================= */
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = (Math.random() * (i + 1)) | 0;
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function startUnit(unitIdx) {
+  state.unitIndex = unitIdx;
+  state.qIndex = 0;
+  state.score = 0;
+  showScreen('game');
+  showQuestion();
+}
+function currentQuestion() { return UNITS[state.unitIndex].questions[state.qIndex]; }
+function preloadAround() {
+  const qs = UNITS[state.unitIndex].questions;
+  [state.qIndex, state.qIndex + 1].forEach((i) => {
+    if (qs[i]) AudioController.preload([qs[i].clip].concat(qs[i].choiceClips));
+  });
+}
+function escapeHtml(t) {
+  return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+/* English question inside dir=ltr span; emoji runs never wrap, long runs shrink */
+function renderQuestionText(text) {
+  const parts = text.split(/(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*(?:\s*\p{Extended_Pictographic}(?:\uFE0F)?)*)/u);
+  const html = parts.map((part) => {
+    if (!part) return '';
+    if (/\p{Extended_Pictographic}/u.test(part)) {
+      const count = (part.match(/\p{Extended_Pictographic}/gu) || []).length;
+      const size = count > 6 ? ' style="font-size:.62em"' : (count > 3 ? ' style="font-size:.8em"' : '');
+      return '<span class="emoji-run"' + size + '>' + escapeHtml(part) + '</span>';
+    }
+    return escapeHtml(part);
+  }).join('');
+  return '<span dir="ltr">' + html + '</span>';
+}
+function showQuestion() {
+  const q = currentQuestion();
+  state.attempted = false;
+  state.locked = false;
+  $('progressLabel').textContent = 'السؤال ' + arNum(state.qIndex + 1) + ' من ' + arNum(10);
+  $('progressFill').style.width = ((state.qIndex) / 10 * 100) + '%';
+  $('questionText').innerHTML = renderQuestionText(q.text);
+  hideFeedback();
+  /* choices shuffled; each clip travels with its choice value */
+  const order = shuffle(q.choices.map((value, i) => ({ value, clip: q.choiceClips[i] })));
+  const box = $('choices');
+  box.innerHTML = '';
+  state.displayed = order.map((item) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'choice-btn';
+    const label = document.createElement('span');
+    label.setAttribute('dir', 'ltr');
+    label.textContent = item.value;
+    btn.appendChild(label);
+    const x = document.createElement('span');
+    x.className = 'x-mark';
+    x.textContent = '✗';
+    x.setAttribute('aria-hidden', 'true');
+    btn.appendChild(x);
+    btn.addEventListener('click', () => answer(item, btn));
+    box.appendChild(btn);
+    return { value: item.value, clip: item.clip, btn };
+  });
+  preloadAround();
+  /* §3: question audio only after the question is painted (double rAF) */
+  const token = ++state.seq;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (token === state.seq && state.screen === 'game') listenSequence(token);
+  }));
+}
+function clearHighlights() {
+  state.displayed.forEach((d) => d.btn.classList.remove('speaking'));
+}
+/* §4: question clip, then choice clips in displayed order, highlight on 'playing' */
+async function listenSequence(token) {
+  const q = currentQuestion();
+  clearHighlights();
+  await AudioController.play(q.clip, { fallbackMs: FALLBACK.question });
+  for (const item of state.displayed) {
+    if (token !== state.seq) { clearHighlights(); return; }
+    await delay(CHOICE_GAP);
+    if (token !== state.seq) { clearHighlights(); return; }
+    await AudioController.play(item.clip, {
+      fallbackMs: FALLBACK.choice,
+      onStart: () => { clearHighlights(); item.btn.classList.add('speaking'); }
+    });
+    item.btn.classList.remove('speaking');
+  }
+}
+$('listenBtn').addEventListener('click', () => {
+  if (state.locked) return;
+  const token = ++state.seq;
+  listenSequence(token);
+});
+function hideFeedback() {
+  $('feedback').hidden = true;
+  const p = $('praiseWord'); p.hidden = true; p.classList.remove('show');
+  const r = $('retryMsg'); r.hidden = true; r.classList.remove('show');
+}
+async function answer(item, btn) {
+  if (state.locked) return;
+  const q = currentQuestion();
+  const correct = (item.value === q.correctAnswer);   /* matched by value, inside the question */
+  const firstTry = !state.attempted;
+  state.attempted = true;
+  const token = ++state.seq;                            /* cancels question audio + queued choices */
+  clearHighlights();
+  if (correct) {
+    state.locked = true;
+    if (firstTry) state.score += 1;
+    state.displayed.forEach((d) => { d.btn.disabled = true; });
+    const praise = PRAISE[(Math.random() * PRAISE.length) | 0];  /* clip chosen first */
+    await AudioController.play(praise.clip, {
+      fallbackMs: FALLBACK.praise,
+      onStart: () => {                                  /* §1: word appears as its sound starts */
+        btn.classList.add('correct');
+        const p = $('praiseWord');
+        p.textContent = praise.word;                    /* word rendered from the chosen clip */
+        p.hidden = false;
+        $('retryMsg').hidden = true;
+        $('feedback').hidden = false;
+        requestAnimationFrame(() => p.classList.add('show'));
+        AudioController.playJingle('happy');
+        Confetti.burst(90);
+      }
+    });
+    if (token !== state.seq) return;
+    await delay(HOLD.praise);
+    if (token !== state.seq) return;
+    hideFeedback();
+    $('progressFill').style.width = ((state.qIndex + 1) / 10 * 100) + '%';
+    if (state.qIndex < 9) {
+      state.qIndex += 1;
+      showQuestion();
+    } else {
+      endUnit();
+    }
+  } else {
+    state.locked = true;
+    state.displayed.forEach((d) => { d.btn.disabled = true; });
+    await AudioController.play('wrong.mp3', {
+      fallbackMs: FALLBACK.retry,
+      onStart: () => {                                  /* ✗ + message at the instant sound starts */
+        btn.classList.add('wrong');
+        const x = btn.querySelector('.x-mark');
+        if (x) x.classList.add('show');
+        $('praiseWord').hidden = true;
+        const r = $('retryMsg');
+        r.hidden = false;
+        $('feedback').hidden = false;
+        requestAnimationFrame(() => r.classList.add('show'));
+        AudioController.playJingle('wrong');
+      }
+    });
+    if (token !== state.seq) return;
+    await delay(HOLD.retry);
+    if (token !== state.seq) return;
+    hideFeedback();
+    btn.classList.remove('wrong');
+    const x = btn.querySelector('.x-mark');
+    if (x) x.classList.remove('show');
+    state.displayed.forEach((d) => { d.btn.disabled = false; });
+    state.locked = false;
+  }
+}
+function endUnit() {
+  const unit = UNITS[state.unitIndex];
+  const score = state.score;
+  let stars, clip, emoji, message;
+  if (score === 10)      { stars = 3; clip = 'end_good.mp3';  emoji = '🏆'; message = 'ممتاز! أنت بطل النجوم 🎉'; }
+  else if (score >= 7)   { stars = 2; clip = 'end_ok.mp3';    emoji = '🌟'; message = 'أحسنت! واصل التقدم 💪'; }
+  else if (score >= 5)   { stars = 1; clip = 'end_ok.mp3';    emoji = '⭐'; message = 'أحسنت! واصل التقدم 💪'; }
+  else                   { stars = 0; clip = 'end_retry.mp3'; emoji = '🌱'; message = 'حاول مرة أخرى، أنت تقدر 💪'; }
+  saveBestStars(state.unitIndex, stars);
+  $('endEmoji').textContent = emoji;
+  $('endTitle').textContent = 'أكملت ' + unit.arabic;
+  $('endStars').textContent = stars ? '⭐'.repeat(stars) : '☆☆☆';
+  $('endScore').textContent = 'النتيجة: ' + arNum(score) + ' من ' + arNum(10);
+  $('endMessage').textContent = message;
+  const content = $('endContent');
+  content.classList.remove('show');
+  showScreen('end');
+  const token = ++state.seq;
+  /* closing message appears at the moment its clip starts (§1) */
+  requestAnimationFrame(() => requestAnimationFrame(async () => {
+    if (token !== state.seq) return;
+    await AudioController.play(clip, {
+      fallbackMs: FALLBACK.closing,
+      onStart: () => {
+        content.classList.add('show');
+        Confetti.burst(score >= 5 ? 130 : 50);
+      }
+    });
+    if (token === state.seq) await delay(HOLD.closing);
+  }));
+}
+$('againBtn').addEventListener('click', () => { abortSequences(); startUnit(state.unitIndex); });
+$('toMapBtn').addEventListener('click', () => { abortSequences(); renderMap(); showScreen('map'); });
+
+/* ================= init ================= */
+renderSubjects();
+renderMap();
+showScreen('start');
+</script>
+</body>
+</html>
