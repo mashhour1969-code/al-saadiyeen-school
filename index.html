@@ -664,6 +664,13 @@
               <button type="button" class="btn grade-game-term grade-game-term-soon" disabled>الترم الثاني — قريباً</button>
             </div>
           </div>
+          <div class="grade-game" id="gradeGameMath" hidden>
+            <button type="button" class="btn btn-solid grade-game-btn" id="gradeGameMathToggle" aria-expanded="false" aria-controls="gradeGameMathTerms">🎮 خريطة منهج الرياضيات</button>
+            <div class="grade-game-terms" id="gradeGameMathTerms" hidden>
+              <a class="btn btn-ghost grade-game-term" href="grade1-math-game.html" target="_blank" rel="noopener">الترم الأول</a>
+              <button type="button" class="btn grade-game-term grade-game-term-soon" disabled>الترم الثاني — قريباً</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1052,12 +1059,17 @@
         var gameEn = document.getElementById("gradeGameEn");
         var gameEnToggle = document.getElementById("gradeGameEnToggle");
         var gameEnTerms = document.getElementById("gradeGameEnTerms");
+        var gameMath = document.getElementById("gradeGameMath");
+        var gameMathToggle = document.getElementById("gradeGameMathToggle");
+        var gameMathTerms = document.getElementById("gradeGameMathTerms");
 
         function resetGameTerms() {
           gameTerms.hidden = true;
           gameToggle.setAttribute("aria-expanded", "false");
           gameEnTerms.hidden = true;
           gameEnToggle.setAttribute("aria-expanded", "false");
+          gameMathTerms.hidden = true;
+          gameMathToggle.setAttribute("aria-expanded", "false");
         }
         gameToggle.addEventListener("click", function () {
           var open = gameTerms.hidden;
@@ -1069,6 +1081,11 @@
           gameEnTerms.hidden = !open;
           gameEnToggle.setAttribute("aria-expanded", open ? "true" : "false");
         });
+        gameMathToggle.addEventListener("click", function () {
+          var open = gameMathTerms.hidden;
+          gameMathTerms.hidden = !open;
+          gameMathToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
 
         function selectGrade(i) {
           var g = grades[i];
@@ -1076,6 +1093,7 @@
           note.textContent = g.band;
           game.hidden = i !== 0;
           gameEn.hidden = i !== 0;
+          gameMath.hidden = i !== 0;
           resetGameTerms();
           list.innerHTML = "";
           g.subjects.forEach(function (s) {
