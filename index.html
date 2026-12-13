@@ -236,35 +236,58 @@
       }
       .subjects li:nth-child(3n) { background: var(--green-soft); }
       .subjects li:nth-child(4n) { background: var(--amber-soft); }
-      .grade-games {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-        align-items: start; margin-top: 20px;
+      /* مواد الصف الأول الجاهزة قابلة للضغط: إطار أخضر وسهم يوضح أنها تفتح */
+      .subjects li.has-game { padding: 0; background: transparent; }
+      .subject-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 52px; padding: 6px 18px; border-radius: 999px;
+        border: 2px solid var(--green); background: var(--green-soft);
+        color: var(--green-deep); font: inherit; font-weight: 800; cursor: pointer;
       }
-      .grade-games:not(:has(> .grade-game:not([hidden]))) { display: none; }
-      .grade-game { margin: 0; min-width: 0; }
-      .grade-game[hidden] { display: none; }
-      .grade-game-btn {
-        font-family: "Cairo", "Tajawal", sans-serif; font-size: 1.08rem;
-        width: 100%; height: 60px; min-height: 60px; box-sizing: border-box;
-        padding: 6px 16px;
-        justify-content: center; text-align: center; line-height: 1.35;
-        white-space: normal; border-radius: 26px; box-shadow: var(--shadow);
+      .subject-btn:hover { background: var(--surface-2); }
+      .subject-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+      .subject-btn[aria-expanded="true"] { background: var(--green); color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .subject-btn { color: var(--green); }
+        .subject-btn[aria-expanded="true"] { color: #0c1a11; }
       }
-      .grade-game-terms { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-      .grade-game-terms[hidden] { display: none; }
-      .grade-game-term {
-        font-family: "Cairo", "Tajawal", sans-serif; font-size: 1rem;
-        width: 100%; padding: 8px 12px; justify-content: center; text-align: center;
-        line-height: 1.4; white-space: normal; border-radius: 26px;
+      .subject-btn .chev { font-size: 0.85em; line-height: 1; transition: transform 0.2s ease; }
+      .subject-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+      @media (prefers-reduced-motion: reduce) { .subject-btn .chev { transition: none; } }
+      .subjects-hint { color: var(--muted); font-size: 0.95rem; margin: 12px 0 0; }
+      .subjects-hint[hidden] { display: none; }
+      .subject-detail {
+        margin-top: 18px; background: var(--surface-2);
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 20px;
       }
-      .grade-game-term-soon {
+      .subject-detail[hidden] { display: none; }
+      .subject-detail h4 {
+        margin: 0 0 14px; font-family: "Cairo", "Tajawal", sans-serif;
+        font-size: 1.18rem; font-weight: 800; color: var(--green-deep);
+      }
+      .term-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .term-btn {
+        width: 100%; min-height: 58px; justify-content: center; text-align: center;
+        font-size: 1.08rem; line-height: 1.4; white-space: normal; padding: 8px 12px;
+      }
+      .term-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+      .term-soon {
         background: transparent; border-color: var(--line); color: var(--muted);
         cursor: not-allowed;
       }
+      .term-content { margin-top: 14px; }
+      .term-content[hidden] { display: none; }
+      .eval-btn {
+        width: 100%; min-height: 62px; justify-content: center; text-align: center;
+        font-size: 1.15rem; line-height: 1.4; white-space: normal; padding: 10px 16px;
+        border-radius: 26px; box-shadow: var(--shadow);
+      }
+      .eval-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
       @media (max-width: 640px) {
-        .grade-games { gap: 10px; }
-        .grade-game-btn { font-size: 0.95rem; height: 84px; min-height: 84px; padding: 8px 6px; }
-        .grade-game-term { font-size: 0.95rem; padding: 8px 6px; }
+        .subject-detail { padding: 16px 14px; }
+        .term-row { gap: 10px; }
+        .term-btn { font-size: 1rem; padding: 8px 6px; }
+        .eval-btn { font-size: 1.08rem; }
       }
 
       /* ---------- Library ---------- */
@@ -660,36 +683,8 @@
           <h3 id="gradeTitle"></h3>
           <p class="stage-note" id="gradeNote"></p>
           <ul class="subjects" id="gradeSubjects"></ul>
-          <div class="grade-games">
-            <div class="grade-game" id="gradeGame" hidden>
-              <button type="button" class="btn btn-solid grade-game-btn" id="gradeGameToggle" aria-expanded="false" aria-controls="gradeGameTerms">🎮 خريطة منهج اللغة العربية</button>
-              <div class="grade-game-terms" id="gradeGameTerms" hidden>
-                <a class="btn btn-ghost grade-game-term" href="grade1-arabic-game.html" target="_blank" rel="noopener">الترم الأول</a>
-                <button type="button" class="btn grade-game-term grade-game-term-soon" disabled>الترم الثاني — قريباً</button>
-              </div>
-            </div>
-            <div class="grade-game" id="gradeGameEn" hidden>
-              <button type="button" class="btn btn-solid grade-game-btn" id="gradeGameEnToggle" aria-expanded="false" aria-controls="gradeGameEnTerms">🎮 خريطة منهج اللغة الإنجليزية</button>
-              <div class="grade-game-terms" id="gradeGameEnTerms" hidden>
-                <a class="btn btn-ghost grade-game-term" href="grade1-english-game.html" target="_blank" rel="noopener">الترم الأول</a>
-                <button type="button" class="btn grade-game-term grade-game-term-soon" disabled>الترم الثاني — قريباً</button>
-              </div>
-            </div>
-            <div class="grade-game" id="gradeGameMath" hidden>
-              <button type="button" class="btn btn-solid grade-game-btn" id="gradeGameMathToggle" aria-expanded="false" aria-controls="gradeGameMathTerms">🎮 خريطة منهج الرياضيات</button>
-              <div class="grade-game-terms" id="gradeGameMathTerms" hidden>
-                <a class="btn btn-ghost grade-game-term" href="grade1-math-game.html" target="_blank" rel="noopener">الترم الأول</a>
-                <button type="button" class="btn grade-game-term grade-game-term-soon" disabled>الترم الثاني — قريباً</button>
-              </div>
-            </div>
-            <div class="grade-game" id="gradeGameRel" hidden>
-              <button type="button" class="btn btn-solid grade-game-btn" id="gradeGameRelToggle" aria-expanded="false" aria-controls="gradeGameRelTerms">🎮 خريطة منهج التربية الدينية</button>
-              <div class="grade-game-terms" id="gradeGameRelTerms" hidden>
-                <a class="btn btn-ghost grade-game-term" href="grade1-religion-game.html" target="_blank" rel="noopener">الترم الأول</a>
-                <button type="button" class="btn grade-game-term grade-game-term-soon" disabled>الترم الثاني — قريباً</button>
-              </div>
-            </div>
-          </div>
+          <p class="subjects-hint" id="subjectsHint" hidden>اضغط على المادة لعرض الترم الأول والترم الثاني.</p>
+          <div class="subject-detail" id="subjectDetail" hidden></div>
         </div>
       </section>
 
@@ -1072,63 +1067,108 @@
         var title = document.getElementById("gradeTitle");
         var note = document.getElementById("gradeNote");
         var list = document.getElementById("gradeSubjects");
-        var game = document.getElementById("gradeGame");
-        var gameToggle = document.getElementById("gradeGameToggle");
-        var gameTerms = document.getElementById("gradeGameTerms");
-        var gameEn = document.getElementById("gradeGameEn");
-        var gameEnToggle = document.getElementById("gradeGameEnToggle");
-        var gameEnTerms = document.getElementById("gradeGameEnTerms");
-        var gameMath = document.getElementById("gradeGameMath");
-        var gameMathToggle = document.getElementById("gradeGameMathToggle");
-        var gameMathTerms = document.getElementById("gradeGameMathTerms");
-        var gameRel = document.getElementById("gradeGameRel");
-        var gameRelToggle = document.getElementById("gradeGameRelToggle");
-        var gameRelTerms = document.getElementById("gradeGameRelTerms");
+        var detail = document.getElementById("subjectDetail");
+        var hint = document.getElementById("subjectsHint");
+        /* مواد الصف الأول التي لها تقييمات تفاعلية جاهزة، بروابطها الحالية كما هي */
+        var grade1Games = {
+          "اللغة العربية": "grade1-arabic-game.html",
+          "الرياضيات": "grade1-math-game.html",
+          "اللغة الإنجليزية": "grade1-english-game.html",
+          "التربية الدينية": "grade1-religion-game.html"
+        };
+        var openSubject = null;
 
-        function resetGameTerms() {
-          gameTerms.hidden = true;
-          gameToggle.setAttribute("aria-expanded", "false");
-          gameEnTerms.hidden = true;
-          gameEnToggle.setAttribute("aria-expanded", "false");
-          gameMathTerms.hidden = true;
-          gameMathToggle.setAttribute("aria-expanded", "false");
-          gameRelTerms.hidden = true;
-          gameRelToggle.setAttribute("aria-expanded", "false");
+        function closeDetail() {
+          detail.hidden = true;
+          detail.innerHTML = "";
+          openSubject = null;
+          var btns = list.querySelectorAll(".subject-btn");
+          for (var k = 0; k < btns.length; k++) {
+            btns[k].setAttribute("aria-expanded", "false");
+          }
         }
-        gameToggle.addEventListener("click", function () {
-          var open = gameTerms.hidden;
-          gameTerms.hidden = !open;
-          gameToggle.setAttribute("aria-expanded", open ? "true" : "false");
-        });
-        gameEnToggle.addEventListener("click", function () {
-          var open = gameEnTerms.hidden;
-          gameEnTerms.hidden = !open;
-          gameEnToggle.setAttribute("aria-expanded", open ? "true" : "false");
-        });
-        gameMathToggle.addEventListener("click", function () {
-          var open = gameMathTerms.hidden;
-          gameMathTerms.hidden = !open;
-          gameMathToggle.setAttribute("aria-expanded", open ? "true" : "false");
-        });
-        gameRelToggle.addEventListener("click", function () {
-          var open = gameRelTerms.hidden;
-          gameRelTerms.hidden = !open;
-          gameRelToggle.setAttribute("aria-expanded", open ? "true" : "false");
-        });
+        function openDetail(name, href) {
+          detail.innerHTML = "";
+          var h = document.createElement("h4");
+          h.textContent = name;
+          detail.appendChild(h);
+
+          var row = document.createElement("div");
+          row.className = "term-row";
+          var t1 = document.createElement("button");
+          t1.type = "button";
+          t1.className = "btn btn-ghost term-btn";
+          t1.textContent = "الترم الأول";
+          t1.setAttribute("aria-expanded", "false");
+          t1.setAttribute("aria-controls", "subjectTermContent");
+          var t2 = document.createElement("button");
+          t2.type = "button";
+          t2.className = "btn term-btn term-soon";
+          t2.textContent = "الترم الثاني — قريباً";
+          t2.disabled = true;
+          row.appendChild(t1);
+          row.appendChild(t2);
+          detail.appendChild(row);
+
+          var content = document.createElement("div");
+          content.className = "term-content";
+          content.id = "subjectTermContent";
+          content.hidden = true;
+          var a = document.createElement("a");
+          a.className = "btn btn-solid eval-btn";
+          a.href = href;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = "🎧 تقييمات تفاعلية بالصوت";
+          content.appendChild(a);
+          detail.appendChild(content);
+
+          t1.addEventListener("click", function () {
+            var open = content.hidden;
+            content.hidden = !open;
+            t1.setAttribute("aria-expanded", open ? "true" : "false");
+            t1.classList.toggle("btn-solid", open);
+            t1.classList.toggle("btn-ghost", !open);
+          });
+          detail.hidden = false;
+        }
 
         function selectGrade(i) {
           var g = grades[i];
           title.textContent = g.name;
           note.textContent = g.band;
-          game.hidden = i !== 0;
-          gameEn.hidden = i !== 0;
-          gameMath.hidden = i !== 0;
-          gameRel.hidden = i !== 0;
-          resetGameTerms();
+          hint.hidden = i !== 0;
           list.innerHTML = "";
+          closeDetail();
           g.subjects.forEach(function (s) {
             var li = document.createElement("li");
-            li.textContent = s;
+            if (i === 0 && grade1Games[s]) {
+              li.className = "has-game";
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "subject-btn";
+              b.setAttribute("aria-expanded", "false");
+              b.setAttribute("aria-controls", "subjectDetail");
+              b.setAttribute("aria-label", s + " — عرض الترم الأول والترم الثاني");
+              var label = document.createElement("span");
+              label.textContent = s;
+              var chev = document.createElement("span");
+              chev.className = "chev";
+              chev.setAttribute("aria-hidden", "true");
+              chev.textContent = "▾";
+              b.appendChild(label);
+              b.appendChild(chev);
+              b.addEventListener("click", function () {
+                if (openSubject === s) { closeDetail(); return; }
+                closeDetail();
+                openSubject = s;
+                b.setAttribute("aria-expanded", "true");
+                openDetail(s, grade1Games[s]);
+              });
+              li.appendChild(b);
+            } else {
+              li.textContent = s;
+            }
             list.appendChild(li);
           });
           var btns = picker.querySelectorAll(".grade-btn");
