@@ -1355,7 +1355,7 @@ $('backBtn').addEventListener('click', () => {
   abortSequences();
   if (state.screen === 'subjects') showScreen('start');
   else if (state.screen === 'terms') showScreen('subjects');
-  else if (state.screen === 'map') showScreen('start');
+  else if (state.screen === 'map') { if (history.length > 1) history.back(); else showScreen('start'); }
   else if (state.screen === 'game' || state.screen === 'end') { renderMap(); showScreen('map'); }
 });
 $('soundBtn').addEventListener('click', () => {
@@ -1614,7 +1614,12 @@ $('toMapBtn').addEventListener('click', () => { abortSequences(); renderMap(); s
 /* ================= init ================= */
 renderSubjects();
 renderMap();
-showScreen('start');
+showScreen('map');
+/* الصوت يُفتح مع أول لمسة في الصفحة لأن الخريطة تظهر مباشرة بلا زر بدء */
+document.addEventListener('pointerdown', function unlockOnce() {
+  AudioController.unlock();
+  document.removeEventListener('pointerdown', unlockOnce);
+});
 </script>
 </body>
 </html>
