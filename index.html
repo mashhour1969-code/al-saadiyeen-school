@@ -254,7 +254,13 @@
       .subject-btn .chev { font-size: 0.85em; line-height: 1; transition: transform 0.2s ease; }
       .subject-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
       @media (prefers-reduced-motion: reduce) { .subject-btn .chev { transition: none; } }
-      .subjects-hint { color: var(--muted); font-size: 0.95rem; margin: 12px 0 0; }
+      .subjects-hint {
+        display: inline-block; margin: 16px 0 0; padding: 8px 20px;
+        font-family: "Cairo", "Tajawal", sans-serif; font-weight: 800;
+        font-size: 1.12rem; line-height: 1.6; color: var(--green-deep);
+        background: var(--green-soft); border: 2px dashed var(--green);
+        border-radius: 999px;
+      }
       .subjects-hint[hidden] { display: none; }
       .subject-detail {
         margin-top: 18px; background: var(--surface-2);
