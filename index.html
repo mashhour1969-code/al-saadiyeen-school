@@ -281,19 +281,10 @@
         background: transparent; border-color: var(--line); color: var(--muted);
         cursor: not-allowed;
       }
-      .term-content { margin-top: 14px; }
-      .term-content[hidden] { display: none; }
-      .eval-btn {
-        width: 100%; min-height: 62px; justify-content: center; text-align: center;
-        font-size: 1.15rem; line-height: 1.4; white-space: normal; padding: 10px 16px;
-        border-radius: 26px; box-shadow: var(--shadow);
-      }
-      .eval-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
       @media (max-width: 640px) {
         .subject-detail { padding: 16px 14px; }
         .term-row { gap: 10px; }
         .term-btn { font-size: 1rem; padding: 8px 6px; }
-        .eval-btn { font-size: 1.08rem; }
       }
 
       /* ---------- Library ---------- */
@@ -1101,12 +1092,14 @@
 
           var row = document.createElement("div");
           row.className = "term-row";
-          var t1 = document.createElement("button");
-          t1.type = "button";
-          t1.className = "btn btn-ghost term-btn";
+          /* «الترم الأول» رابط مباشر لخريطة وحدات المادة، بلا أي خطوة وسيطة */
+          var t1 = document.createElement("a");
+          t1.className = "btn btn-solid term-btn";
+          t1.href = href;
+          t1.target = "_blank";
+          t1.rel = "noopener";
           t1.textContent = "الترم الأول";
-          t1.setAttribute("aria-expanded", "false");
-          t1.setAttribute("aria-controls", "subjectTermContent");
+          t1.setAttribute("aria-label", "الترم الأول — خريطة وحدات " + name + " (تفتح في تبويب جديد)");
           var t2 = document.createElement("button");
           t2.type = "button";
           t2.className = "btn term-btn term-soon";
@@ -1116,26 +1109,6 @@
           row.appendChild(t2);
           detail.appendChild(row);
 
-          var content = document.createElement("div");
-          content.className = "term-content";
-          content.id = "subjectTermContent";
-          content.hidden = true;
-          var a = document.createElement("a");
-          a.className = "btn btn-solid eval-btn";
-          a.href = href;
-          a.target = "_blank";
-          a.rel = "noopener";
-          a.textContent = "🎧 تقييمات تفاعلية بالصوت";
-          content.appendChild(a);
-          detail.appendChild(content);
-
-          t1.addEventListener("click", function () {
-            var open = content.hidden;
-            content.hidden = !open;
-            t1.setAttribute("aria-expanded", open ? "true" : "false");
-            t1.classList.toggle("btn-solid", open);
-            t1.classList.toggle("btn-ghost", !open);
-          });
           detail.hidden = false;
         }
 
