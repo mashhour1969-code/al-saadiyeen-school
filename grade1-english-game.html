@@ -1704,7 +1704,7 @@ $('backBtn').addEventListener('click', () => {
   abortSequences();
   if (state.screen === 'subjects') showScreen('start');
   else if (state.screen === 'terms') showScreen('subjects');
-  else if (state.screen === 'map') showScreen('terms');
+  else if (state.screen === 'map') showScreen('start');
   else if (state.screen === 'game' || state.screen === 'end') { renderMap(); showScreen('map'); }
 });
 $('soundBtn').addEventListener('click', () => {
@@ -1773,7 +1773,7 @@ $('startBtn').addEventListener('click', () => {
   AudioController.unlock();   /* silence.mp3 + resume() inside the tap handler */
   AudioController.preload(['praise1.mp3', 'praise2.mp3', 'praise3.mp3', 'praise4.mp3',
                            'wrong.mp3', 'end_good.mp3', 'end_ok.mp3', 'end_retry.mp3']);
-  showScreen('subjects');
+  renderMap(); showScreen('map');
 });
 
 /* ================= game ================= */
