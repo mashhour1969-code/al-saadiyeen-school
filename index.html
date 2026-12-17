@@ -337,6 +337,34 @@
       .news-video { width: 100%; max-width: 400px; aspect-ratio: 9 / 16; display: block; margin: 16px auto 4px; border-radius: 12px; background: #000; }
       .news-card + .news-card { margin-top: 22px; }
       .news-card-text { grid-template-columns: 1fr; }
+      /* جدول مواعيد الامتحانات: صف لكل صف دراسي وعمود لكل مادة،
+         ويتمرر أفقياً على الشاشات الصغيرة مع تثبيت عمود الصف */
+      .sched-scroll {
+        overflow-x: auto; -webkit-overflow-scrolling: touch;
+        border: 1px solid var(--line); border-radius: 12px; margin: 14px 0 12px;
+      }
+      .sched-table { width: 100%; min-width: 880px; border-collapse: collapse; font-size: 0.95rem; }
+      .sched-table th, .sched-table td {
+        border: 1px solid var(--line); padding: 10px 8px;
+        text-align: center; vertical-align: middle; line-height: 1.55;
+      }
+      .sched-table thead th {
+        background: var(--green); color: #fff;
+        font-family: "Cairo", sans-serif; font-weight: 800; border-color: var(--green);
+      }
+      @media (prefers-color-scheme: dark) { .sched-table thead th { color: #0c1a11; } }
+      .sched-table tbody th {
+        background: var(--surface-2); font-weight: 800; white-space: nowrap;
+        position: sticky; inset-inline-start: 0; z-index: 1;
+      }
+      .sched-table thead th:first-child { position: sticky; inset-inline-start: 0; z-index: 2; }
+      .sched-table td { font-weight: 700; }
+      .sched-table td .time { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+      .sched-table td.empty { color: var(--muted); font-weight: 500; }
+      .sched-hint { display: none; }
+      @media (max-width: 640px) {
+        .sched-hint { display: block; font-size: 0.9rem; font-weight: 700; color: var(--green-deep); margin: 0 0 4px; }
+      }
       .exam-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 16px; font-size: 0.95rem; }
       .exam-table th, .exam-table td { border: 1px solid var(--line); padding: 8px 6px; text-align: center; vertical-align: middle; }
       .exam-table thead th { background: var(--green); color: #fff; font-family: "Cairo", sans-serif; font-weight: 800; }
@@ -758,12 +786,85 @@
             </div>
             <h3>📢 جدول امتحانات نصف العام 2026/2027 — مدرسة السعديين الابتدائية الجديدة</h3>
             <p>أولياء الأمور الكرام، نعلن جدول امتحانات الفصل الدراسي الأول بالشرقية:</p>
-            <p><strong>الصف الأول:</strong> الدين السبت 2 يناير <span dir="ltr">(8:30–10:00)</span>، اللغة الأجنبية السبت 9 يناير <span dir="ltr">(1:00–2:30)</span>، الرياضيات الأحد 10 يناير <span dir="ltr">(12:30–2:00)</span>، اللغة العربية والخط والإملاء الاثنين 11 يناير <span dir="ltr">(12:30–2:30)</span>.</p>
-            <p><strong>الصف الثاني:</strong> الدين السبت 2 يناير <span dir="ltr">(10:30–12:00)</span>، الرياضيات السبت 9 يناير <span dir="ltr">(1:00–2:30)</span>، اللغة الأجنبية الأحد 10 يناير <span dir="ltr">(12:30–2:00)</span>، اللغة العربية والخط والإملاء الاثنين 11 يناير <span dir="ltr">(12:30–2:30)</span>.</p>
-            <p><strong>الصف الثالث:</strong> الدين السبت 2 يناير <span dir="ltr">(12:30–2:00)</span>، اللغة العربية والخط والإملاء السبت 9 يناير <span dir="ltr">(10:30–12:30)</span>، اللغة الأجنبية الأحد 10 يناير <span dir="ltr">(10:30–12:00)</span>، الرياضيات الاثنين 11 يناير <span dir="ltr">(10:30–12:00)</span>.</p>
-            <p><strong>الصف الرابع:</strong> تكنولوجيا ICT الأحد 3 يناير <span dir="ltr">(8:30–10:00)</span> والدين <span dir="ltr">(10:30–12:00)</span>، العلوم السبت 9 يناير، اللغة الأجنبية الأحد 10 يناير، الدراسات الاثنين 11 يناير، اللغة العربية والخط والإملاء الثلاثاء 12 يناير، الرياضيات الأربعاء 13 يناير.</p>
-            <p><strong>الصف الخامس:</strong> تكنولوجيا ICT الاثنين 4 يناير <span dir="ltr">(8:30–10:00)</span> والدين <span dir="ltr">(10:30–12:00)</span>، الدراسات السبت 9 يناير، العلوم الأحد 10 يناير، اللغة الأجنبية الاثنين 11 يناير، الرياضيات الثلاثاء 12 يناير، اللغة العربية والخط والإملاء الأربعاء 13 يناير.</p>
-            <p><strong>الصف السادس:</strong> الدين الثلاثاء 5 يناير <span dir="ltr">(8:30–10:00)</span> وتكنولوجيا ICT <span dir="ltr">(10:30–12:00)</span>، العلوم السبت 9 يناير، الرياضيات الأحد 10 يناير، الدراسات الاثنين 11 يناير، اللغة الأجنبية الثلاثاء 12 يناير، اللغة العربية والخط والإملاء الأربعاء 13 يناير.</p>
+            <p class="sched-hint">مرّر الجدول أفقياً لعرض كل المواد 👈</p>
+            <div class="sched-scroll">
+              <table class="sched-table" aria-label="جدول امتحانات نصف العام 2026/2027 — موعد كل مادة لكل صف دراسي">
+                <thead>
+                  <tr>
+                    <th scope="col">الصف</th>
+                    <th scope="col">الدين</th>
+                    <th scope="col">تكنولوجيا ICT</th>
+                    <th scope="col">اللغة العربية والخط والإملاء</th>
+                    <th scope="col">اللغة الأجنبية</th>
+                    <th scope="col">الرياضيات</th>
+                    <th scope="col">العلوم</th>
+                    <th scope="col">الدراسات</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">الصف الأول</th>
+                    <td>السبت 2 يناير <span class="time" dir="ltr">8:30–10:00</span></td>
+                    <td class="empty">—</td>
+                    <td>الاثنين 11 يناير <span class="time" dir="ltr">12:30–2:30</span></td>
+                    <td>السبت 9 يناير <span class="time" dir="ltr">1:00–2:30</span></td>
+                    <td>الأحد 10 يناير <span class="time" dir="ltr">12:30–2:00</span></td>
+                    <td class="empty">—</td>
+                    <td class="empty">—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">الصف الثاني</th>
+                    <td>السبت 2 يناير <span class="time" dir="ltr">10:30–12:00</span></td>
+                    <td class="empty">—</td>
+                    <td>الاثنين 11 يناير <span class="time" dir="ltr">12:30–2:30</span></td>
+                    <td>الأحد 10 يناير <span class="time" dir="ltr">12:30–2:00</span></td>
+                    <td>السبت 9 يناير <span class="time" dir="ltr">1:00–2:30</span></td>
+                    <td class="empty">—</td>
+                    <td class="empty">—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">الصف الثالث</th>
+                    <td>السبت 2 يناير <span class="time" dir="ltr">12:30–2:00</span></td>
+                    <td class="empty">—</td>
+                    <td>السبت 9 يناير <span class="time" dir="ltr">10:30–12:30</span></td>
+                    <td>الأحد 10 يناير <span class="time" dir="ltr">10:30–12:00</span></td>
+                    <td>الاثنين 11 يناير <span class="time" dir="ltr">10:30–12:00</span></td>
+                    <td class="empty">—</td>
+                    <td class="empty">—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">الصف الرابع</th>
+                    <td>الأحد 3 يناير <span class="time" dir="ltr">10:30–12:00</span></td>
+                    <td>الأحد 3 يناير <span class="time" dir="ltr">8:30–10:00</span></td>
+                    <td>الثلاثاء 12 يناير</td>
+                    <td>الأحد 10 يناير</td>
+                    <td>الأربعاء 13 يناير</td>
+                    <td>السبت 9 يناير</td>
+                    <td>الاثنين 11 يناير</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">الصف الخامس</th>
+                    <td>الاثنين 4 يناير <span class="time" dir="ltr">10:30–12:00</span></td>
+                    <td>الاثنين 4 يناير <span class="time" dir="ltr">8:30–10:00</span></td>
+                    <td>الأربعاء 13 يناير</td>
+                    <td>الاثنين 11 يناير</td>
+                    <td>الثلاثاء 12 يناير</td>
+                    <td>الأحد 10 يناير</td>
+                    <td>السبت 9 يناير</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">الصف السادس</th>
+                    <td>الثلاثاء 5 يناير <span class="time" dir="ltr">8:30–10:00</span></td>
+                    <td>الثلاثاء 5 يناير <span class="time" dir="ltr">10:30–12:00</span></td>
+                    <td>الأربعاء 13 يناير</td>
+                    <td>الثلاثاء 12 يناير</td>
+                    <td>الأحد 10 يناير</td>
+                    <td>السبت 9 يناير</td>
+                    <td>الاثنين 11 يناير</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <p>مواعيد الصفوف الرابع والخامس والسادس في المواد الأساسية تبدأ 8:30 صباحاً، ما عدا الصف الرابع فتبدأ 10:30 صباحاً (والرياضيات الأربعاء 11:30).</p>
             <p>التقييمات النهائية للصفين الأول والثاني: 29–31 ديسمبر 2026.</p>
             <p>نرجو الحضور قبل موعد اللجنة بوقت كافٍ. بالتوفيق لأبنائنا 🌟</p>
